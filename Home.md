@@ -24,9 +24,11 @@ while notDone {
 The Memory Unit consists of 64K random access storage registers—each containing
 1 word (16 bits) of information.
 
-The first register (at address 0x0000) is actually connected to an external
-input/output buffer that is used to read one word from the input buffer, or
-write one word to the output buffer depending on the operation.
+The first register (at address 0x0000) is actually connected to external input
+and output buffers that are used to read one word from the input buffer, or
+write one word to the output buffer depending on the operation.  The buffers
+are connected to the messaging service for a cloud provider to handle inbound
+service requests.
 
 The Memory Unit can signal the Central Processing Unit when input is available
 in the input buffer, and/or output to the output buffer is allowed.
