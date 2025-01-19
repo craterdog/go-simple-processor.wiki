@@ -2,7 +2,7 @@
 This simple processor architecture is made up of two major components—the
 central processing unit (CPU) and the memory unit.
 
-![Architecture Model](https://raw.githubusercontent.com/wiki/craterdog/go-simple-processor/docs/images/Processor%20Archecture.jpg)
+![Architecture Model](https://raw.githubusercontent.com/wiki/craterdog/go-simple-processor/docs/images/Processor%20Architecture.jpg)
 
 ### Central Processing Unit
 
