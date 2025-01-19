@@ -1,27 +1,140 @@
-### Instruction Format
-An instruction is either one or two words long, each word being 16 bits.  The
-first word is the actual instruction and the second word is an *optional* data
-value.  The instructions are grouped by type:
- * Program Control
- * Assignment Operations
- * Boolean Operations
- * Relational Operations
- * Arithmetic Operations
- * Memory Access
+### Overview
+This simple processor architecture is made up of two major components—the
+central processing unit (CPU) and the memory unit.
+
+![Architecture Model](https://raw.githubusercontent.com/wiki/craterdog/go-simple-processor/docs/images/Processor%20Archecture.jpg)
+
+### Central Processing Unit
+
+#### Controller
+
+#### Registers
+
+#### Arithmetic/Logic Unit
+
+### Memory Unit
+The Memory Unit consists of an address register containing a 16 bit address
+defining which memory address is being accessed by the current operation (read
+or write), and 64K of 16 bit memory registers.  The last memory register
+(0xFFFF) is actually connected to an external input/output buffer that is used
+to read or write one word (2 bytes) of data respectively depending on the
+operation.
+
+#### Memory Control Lines
+The Memory Unit is controlled by the four control lines (W, R, O, and I) which
+may be set as follows:
+
+|        Memory       |  W  |  R  |
+|---------------------|-----|-----|
+| do nothing          |  0  |  0  |
+| read from memory    |  0  |  1  |
+| write to memory     |  1  |  0  |
+| reset memory to 0's |  1  |  1  |
+
+|     I/O Buffers     |  O  |  I  |
+|---------------------|-----|-----|
+| do nothing          |  0  |  0  |
+| clear input buffer  |  0  |  1  |
+| clear output buffer |  1  |  0  |
+| clear both buffers  |  1  |  1  |
+
+#### CPU Control Lines
+The CPU can be told when input and/or output buffers are ready to process data
+requests via two control lines (O and I) which may be set by the Memory Unit as
+follows:
+
+|      I/O Ready      |  O  |  I  |
+|---------------------|-----|-----|
+| neither is ready    |  0  |  0  |
+| input available     |  0  |  1  |
+| output is alloed    |  1  |  0  |
+| both are ready      |  1  |  1  |
+
+When input data is available, or the output data buffer has room for more data,
+the control line for that buffer is set to one to indicate to the CPU that it
+can be used.  Once the CPU has read all of the available data from the input
+buffer, or filled the output buffer with data, the control line for that buffer
+is set back to zero indicating that it is no longer ready.
+
+#### Boot ROM
+The first six memory registers (0x0000-0x0005) are read-only and contain the
+instructions for loading in the actual program to be executed.
+```
+R1 := 0xFFFF     ! The address of the I/O buffer.
+R2 := 0x0006     ! First available address in RAM.
+R3 <- @(R1)      ! Load an instruction from the input buffer.
+R3 -> @(R2)      ! Write the instruction to RAM.
+R2 := R2 + 1     ! Increment the address into RAM.
+JUMP BY -3 ON I  ! Repeat this if more input is available.
+```
+Notice that once the input available flag (I) is no longer true the next
+instruction executed is at address `0x0006` which is the first instruction that
+was loaded during the boot process.  From then on the loaded program is
+executing.
 
 ### Program Control
 The flow of control for a program is determined by the program counter (PC) and
 the instructions loaded into the instruction register (IR) and accumulator (AC)
 from memory.
 ```
-do {
-    IR = M[PC]   # Fetch the next instruction from memory.
-    PC = PC + 1  # Increment the program counter.
-    execute()    # Execute the instruction.
+run() {
+    reset()
+    boot()
+    set(R)
+    while R {
+        step()
+    }
+}
+
+reset() {
+    memory(reset)
+    AR = 0x0000
+    PC = 0x0000
+    DR = 0x0000
+    IR = 0x0000
+    FLAGS = 0x00
+    for index = 1 to 8 {
+        R[index] = 0x0000
+    }
+}
+
+boot() {
+    PC = 0x000F
+    while I {
+        AR = 0xFFFF
+        memory(read)
+        AR = PC
+        PC++
+        memory(write)
+    }
+    PC = 0x000F
+}
+
+Boot ROM {
+}
+
+step() {
+    AR = PC
+    PC++         # Increment the program counter.
+    DR = M[AR]   # Fetch the next instruction from memory.
+    IR = DR      # Fetch the next instruction from memory.
+    execute(IR)  # Execute the instruction.
 } while PC > 0   # Until the program counter goes back to zero.
 ```
 Each memory address refers to a word (16 bits) rather than a byte (8 bits).
 `[00][*][*************]`
+
+### Instruction Format
+An instruction is either one or two words long, each word being 16 bits.  The
+first word is the actual instruction and the second word is an *optional* data
+value.  The instructions are grouped by type:
+ * Branch Operations
+ * Signal Operations
+ * Assignment Operations
+ * Logical Operations
+ * Relational Operations
+ * Arithmetic Operations
+ * Memory Access
 
 #### Skip Instruction
 Skip the current instruction {offset = 0}.
@@ -139,9 +252,9 @@ range [-31..31].
 ```
 Ri := offset {
     AC = IR[12:16]        # Extract the offset from the instruction.
-	if IR[11] = true {
+    if IR[11] = true {
         AC = 0xFFE0 | AC  # Extend the sign of a negative offset.
-	}
+    }
     R[i] = AC             # Assign the offset to the register.
 }
 ```
