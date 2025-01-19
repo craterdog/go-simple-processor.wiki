@@ -5,12 +5,68 @@ central processing unit (CPU) and the memory unit.
 ![Architecture Model](https://raw.githubusercontent.com/wiki/craterdog/go-simple-processor/docs/images/Processor%20Architecture.jpg)
 
 ### Central Processing Unit
+The central processing unit reads instructions and data from the memory unit,
+executes the instructions and write the resulting data back to the memory unit.
 
 #### Controller
+The controller interprets each instruction and delegates different parts of the
+instruction to different subcomponents.  To help with this processing the
+controller maintains a set of specialized registers:
+ * `AR` - The address register holds a memory address that is used by the memory
+   unit to read data from or write data to the address in memory.
+ * `DR` - The data register contains a single word of data that is to be written
+   to memory or was retrieved from memory.
+ * `PC` - The program counter contains the address in memory of the next
+   instruction to be processed.
+ * `IR` - The instruction register contains the current instruction being
+   processed by the central processing unit.
+
+The controller also maintains a set of boolean flags that capture the state of
+the processing:
+ * `S` - The stop flag is set to one when the processor is not running.
+ * `I` - The input available flag is set to one when the memory's input buffer
+   contains unread data.
+ * `O` - The output allowed flag is set to one when the memory's output buffer
+   is not yet full.
+ * `U` - The user flag can be used to hold an efficient boolean value in a
+   program.
+ * `N` - The negative flag is set when the most significant bit of the result
+   is one.
+ * `Z` - zero flag is set when the result is zero.
+ * `C` - The carry flag is set when an ALU operation results in (or requires) an
+   extra bit.
+ * `V` - The overflow flag is set when the result of a signed operation
+   overflows (or underflows) the possible values for the result.
+
+The controller is basically in an endless loop running the following pseudocode:
+```c
+while !S {
+    AR = PC        // Place the current program counter into the address register.
+    DR = read(AR)  // Fetch the next instruction from memory into the data register.
+    IR = DR        // Place the next instruction into the instruction register.
+    execute(IR)    // Execute the instruction.
+    PC++           // Increment the program counter to the next instruction.
+}
+```
 
 #### Registers
+In addition to the specialized registers, there are eight general purpose
+registers which programs can use to hold the values of variables.  Instructions
+involving registers are much faster than instructions that require memory access.
 
 #### Arithmetic/Logic Unit
+For instructions that require the manipulation of data in the general purpose
+registers the controller delegates these operations to the arithmetic/logic unit
+(ALU) which has the following subcomponents:
+ * Assignment Unit - This unit handles the assignment of constants and register
+   values to a specified register.
+ * Logical Unit - This unit handles the logical operations between the values in
+   two registers and places the result in a third register.
+ * Relational Unit - This unit handles the relational operations between the
+   values in two registers and places the result in a third register.
+ * Arithmetic Unit - This unit handles the shifting and arithmetic operations
+   between the values in one or two registers and places the result in a third
+   register.
 
 ### Memory Unit
 The Memory Unit consists of an address register containing a 16 bit address
@@ -47,7 +103,7 @@ follows:
 |---------------------|-----|-----|
 | neither is ready    |  0  |  0  |
 | input available     |  0  |  1  |
-| output is alloed    |  1  |  0  |
+| output is allowed   |  1  |  0  |
 | both are ready      |  1  |  1  |
 
 When input data is available, or the output data buffer has room for more data,
@@ -108,9 +164,6 @@ boot() {
         memory(write)
     }
     PC = 0x000F
-}
-
-Boot ROM {
 }
 
 step() {
