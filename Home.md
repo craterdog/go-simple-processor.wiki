@@ -10,8 +10,27 @@ executes the instructions and write the resulting data back to the memory unit.
 
 #### Controller
 The controller interprets each instruction and delegates different parts of the
-instruction to different subcomponents.  To help with this processing the
-controller maintains a set of specialized registers:
+instruction to different subcomponents.
+
+The controller maintains a set of boolean flags that capture the state of the
+processing:
+ * `N` - The negative flag is set when the most significant bit of the result
+   is one.
+ * `Z` - zero flag is set when the result is zero.
+ * `C` - The carry flag is set when an ALU operation results in (or requires) an
+   extra bit.
+ * `V` - The overflow flag is set when the result of a signed operation
+   overflows (or underflows) the possible values for the result.
+ * `U` - The user flag can be used to efficiently manage a boolean variable in a
+   program.
+ * `I` - The input available flag is set to one when the memory unit's input
+   buffer contains unread data.
+ * `O` - The output allowed flag is set to one when the memory unit's output
+   buffer is not yet full.
+ * `S` - The stop flag is set to one when the processor is not running.
+
+To help facilitate the processing the controller maintains a set of specialized
+registers:
  * `AR` - The address register holds a memory address that is used by the memory
    unit to read data from or write data to the address in memory.
  * `DR` - The data register contains a single word of data that is to be written
@@ -20,23 +39,6 @@ controller maintains a set of specialized registers:
    instruction to be processed.
  * `IR` - The instruction register contains the current instruction being
    processed by the central processing unit.
-
-The controller also maintains a set of boolean flags that capture the state of
-the processing:
- * `N` - The negative flag is set when the most significant bit of the result
-   is one.
- * `Z` - zero flag is set when the result is zero.
- * `C` - The carry flag is set when an ALU operation results in (or requires) an
-   extra bit.
- * `V` - The overflow flag is set when the result of a signed operation
-   overflows (or underflows) the possible values for the result.
- * `U` - The user flag can be used to hold an efficient boolean value in a
-   program.
- * `I` - The input available flag is set to one when the memory's input buffer
-   contains unread data.
- * `O` - The output allowed flag is set to one when the memory's output buffer
-   is not yet full.
- * `S` - The stop flag is set to one when the processor is not running.
 
 The controller is basically in an endless loop running the following pseudocode:
 ```go
@@ -75,14 +77,12 @@ registers the controller delegates these operations to the arithmetic/logic unit
    two registers and places the result in a third register.
  * Relational Unit - This unit handles the relational operations between the
    values in two registers and places the result in a third register.
- * Arithmetic Unit - This unit handles the shifting and arithmetic operations
-   between the values in one or two registers and places the result in a third
-   register.
+ * Arithmetic Unit - This unit handles the shifting of a value in a register, or
+   arithmetic operations between the values in two registers and places the
+   result in another register.
 
 ### Memory Unit
-The Memory Unit consists of an address register containing a 16 bit address
-defining which memory address is being accessed by the current operation (read
-or write), and 64K of 16 bit memory registers.  The first memory register
+The Memory Unit consists of 64K—16 bit memory registers.  The first register
 (0x0000) is actually connected to an external input/output buffer that is used
 to read or write one word (2 bytes) of data respectively depending on the
 operation.
