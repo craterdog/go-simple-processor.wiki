@@ -23,13 +23,6 @@ controller maintains a set of specialized registers:
 
 The controller also maintains a set of boolean flags that capture the state of
 the processing:
- * `S` - The stop flag is set to one when the processor is not running.
- * `I` - The input available flag is set to one when the memory's input buffer
-   contains unread data.
- * `O` - The output allowed flag is set to one when the memory's output buffer
-   is not yet full.
- * `U` - The user flag can be used to hold an efficient boolean value in a
-   program.
  * `N` - The negative flag is set when the most significant bit of the result
    is one.
  * `Z` - zero flag is set when the result is zero.
@@ -37,15 +30,33 @@ the processing:
    extra bit.
  * `V` - The overflow flag is set when the result of a signed operation
    overflows (or underflows) the possible values for the result.
+ * `U` - The user flag can be used to hold an efficient boolean value in a
+   program.
+ * `I` - The input available flag is set to one when the memory's input buffer
+   contains unread data.
+ * `O` - The output allowed flag is set to one when the memory's output buffer
+   is not yet full.
+ * `S` - The stop flag is set to one when the processor is not running.
 
 The controller is basically in an endless loop running the following pseudocode:
-```c
-while !S {
-    AR = PC        // Place the current program counter into the address register.
-    DR = read(AR)  // Fetch the next instruction from memory into the data register.
-    IR = DR        // Place the next instruction into the instruction register.
-    execute(IR)    // Execute the instruction.
-    PC++           // Increment the program counter to the next instruction.
+```go
+func run() {
+    while isRunning() {
+        IR = readData(PC++)  // Fetch the next instruction from memory.
+        execute(IR)          // Execute the instruction.
+    }
+}
+
+func isRunning() bool {
+    flagNotSet = (FL & 0x01) == 0x00  // Whether or not the S flag is set.
+	validPC = PC > 0x0006             // Whether or not the PC is valid.
+	return flagNotSet && validPC      // Both must be true.
+}
+
+func readData(address) data {
+    AR = address  // Load the address into the address register.
+    DR = M[AR]    // Retrieve the data at that address into the data register.
+    return DR     // Return the read data.
 }
 ```
 
@@ -71,39 +82,48 @@ registers the controller delegates these operations to the arithmetic/logic unit
 ### Memory Unit
 The Memory Unit consists of an address register containing a 16 bit address
 defining which memory address is being accessed by the current operation (read
-or write), and 64K of 16 bit memory registers.  The last memory register
-(0xFFFF) is actually connected to an external input/output buffer that is used
+or write), and 64K of 16 bit memory registers.  The first memory register
+(0x0000) is actually connected to an external input/output buffer that is used
 to read or write one word (2 bytes) of data respectively depending on the
 operation.
 
 #### Memory Control Lines
-The Memory Unit is controlled by the four control lines (W, R, O, and I) which
-may be set as follows:
+The Memory Unit is controlled by the four control lines (W, R, O, and I).
+The first two tell the memory unit when to read from or write to memory.
 
-|        Memory       |  W  |  R  |
+|        Memory       |  R  |  W  |
 |---------------------|-----|-----|
 | do nothing          |  0  |  0  |
-| read from memory    |  0  |  1  |
-| write to memory     |  1  |  0  |
+| write to memory     |  0  |  1  |
+| read from memory    |  1  |  0  |
 | reset memory to 0's |  1  |  1  |
 
-|     I/O Buffers     |  O  |  I  |
+If both the R and W lines are set to one, the memory unit resets RAM to all
+zeros.
+
+The second two control lines tell the memory unit to clear the input buffer,
+the output buffer, or both buffers.
+
+|     I/O Buffers     |  I  |  O  |
 |---------------------|-----|-----|
 | do nothing          |  0  |  0  |
-| clear input buffer  |  0  |  1  |
-| clear output buffer |  1  |  0  |
+| clear output buffer |  0  |  1  |
+| clear input buffer  |  1  |  0  |
 | clear both buffers  |  1  |  1  |
+
+Setting all four control lines to one resets the entire memory unit so that it
+is ready to load a new program for execution.
 
 #### CPU Control Lines
 The CPU can be told when input and/or output buffers are ready to process data
 requests via two control lines (O and I) which may be set by the Memory Unit as
 follows:
 
-|      I/O Ready      |  O  |  I  |
+|      I/O Ready      |  I  |  O  |
 |---------------------|-----|-----|
 | neither is ready    |  0  |  0  |
-| input available     |  0  |  1  |
-| output is allowed   |  1  |  0  |
+| output is allowed   |  0  |  1  |
+| input available     |  1  |  0  |
 | both are ready      |  1  |  1  |
 
 When input data is available, or the output data buffer has room for more data,
@@ -116,15 +136,15 @@ is set back to zero indicating that it is no longer ready.
 The first six memory registers (0x0000-0x0005) are read-only and contain the
 instructions for loading in the actual program to be executed.
 ```
-R1 := 0xFFFF     ! The address of the I/O buffer.
-R2 := 0x0006     ! First available address in RAM.
+R1 := 0x0000     ! The address of the I/O buffer.
+R2 := 0x0007     ! First available address in RAM.
 R3 <- @(R1)      ! Load an instruction from the input buffer.
 R3 -> @(R2)      ! Write the instruction to RAM.
 R2 := R2 + 1     ! Increment the address into RAM.
 JUMP BY -3 ON I  ! Repeat this if more input is available.
 ```
 Notice that once the input available flag (I) is no longer true the next
-instruction executed is at address `0x0006` which is the first instruction that
+instruction executed is at address `0x0007` which is the first instruction that
 was loaded during the boot process.  From then on the loaded program is
 executing.
 
