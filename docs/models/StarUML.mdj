@@ -63,7 +63,7 @@
 									},
 									"fillColor": "#e2e2e2",
 									"font": "Arial;13;0",
-									"left": 114,
+									"left": 90,
 									"top": 42,
 									"width": 77,
 									"height": 13,
@@ -73,7 +73,7 @@
 							],
 							"fillColor": "#e2e2e2",
 							"font": "Arial;13;0",
-							"left": 104,
+							"left": 80,
 							"top": 32,
 							"width": 97,
 							"height": 33,
@@ -99,17 +99,17 @@
 									},
 									"fillColor": "#ebd8ff",
 									"font": "Arial;13;0",
-									"left": 124.542236328125,
+									"left": 100.542236328125,
 									"top": 120.25,
 									"width": 57.08447265625,
 									"height": 32.5,
-									"text": "Input Flag Set?",
+									"text": "Boot Flag Set?",
 									"wordWrap": true
 								}
 							],
 							"fillColor": "#ebd8ff",
 							"font": "Arial;13;0",
-							"left": 96,
+							"left": 72,
 							"top": 104,
 							"width": 114.1689453125,
 							"height": 65,
@@ -138,7 +138,7 @@
 									},
 									"visible": false,
 									"font": "Arial;13;0",
-									"left": 166,
+									"left": 142,
 									"top": 77,
 									"height": 13,
 									"alpha": 1.5707963267948966,
@@ -157,7 +157,7 @@
 								"$ref": "AAAAAAGUinPvjo1OUAk="
 							},
 							"lineStyle": 2,
-							"points": "152:64;152:104",
+							"points": "128:64;128:104",
 							"nameLabel": {
 								"$ref": "AAAAAAGUinXD541jZ2U="
 							}
@@ -182,7 +182,7 @@
 										"$ref": "AAAAAAGUinZAuo1pcgI="
 									},
 									"font": "Arial;13;0",
-									"left": 70,
+									"left": 38,
 									"top": 84,
 									"width": 14.4599609375,
 									"height": 13,
@@ -203,7 +203,7 @@
 								"$ref": "AAAAAAGUinSXjY1XlDA="
 							},
 							"lineStyle": 2,
-							"points": "96:136;64:136;64:48;104:48",
+							"points": "72:136;32:136;32:48;80:48",
 							"nameLabel": {
 								"$ref": "AAAAAAGUinZAuo1sPyE="
 							}
@@ -345,7 +345,7 @@
 										"$ref": "AAAAAAGUinpmZY3Aro0="
 									},
 									"font": "Arial;13;0",
-									"left": 243,
+									"left": 231,
 									"top": 119,
 									"width": 20.22998046875,
 									"height": 13,
@@ -366,7 +366,7 @@
 								"$ref": "AAAAAAGUinSXjY1XlDA="
 							},
 							"lineStyle": 2,
-							"points": "209:136;304:136",
+							"points": "185:136;304:136",
 							"nameLabel": {
 								"$ref": "AAAAAAGUinpmZY3D+gg="
 							}
@@ -389,7 +389,7 @@
 									},
 									"fillColor": "#d8f2ff",
 									"font": "Arial;13;0",
-									"left": 554,
+									"left": 794,
 									"top": 122,
 									"width": 109,
 									"height": 26,
@@ -399,7 +399,7 @@
 							],
 							"fillColor": "#d8f2ff",
 							"font": "Arial;13;0",
-							"left": 544,
+							"left": 784,
 							"top": 112,
 							"width": 129,
 							"height": 49,
@@ -441,7 +441,7 @@
 							],
 							"font": "Arial;13;0",
 							"head": {
-								"$ref": "AAAAAAGUinrCJo3MCNs="
+								"$ref": "AAAAAAGUioFC/o5B7yY="
 							},
 							"tail": {
 								"$ref": "AAAAAAGUingaT42iGnw="
@@ -468,9 +468,9 @@
 									"_parent": {
 										"$ref": "AAAAAAGUinvNeo3kQxo="
 									},
-									"fillColor": "#d8ffd8",
+									"fillColor": "#fff5d8",
 									"font": "Arial;13;0",
-									"left": 578,
+									"left": 818,
 									"top": 42,
 									"width": 61,
 									"height": 21,
@@ -478,9 +478,9 @@
 									"wordWrap": true
 								}
 							],
-							"fillColor": "#d8ffd8",
+							"fillColor": "#fff5d8",
 							"font": "Arial;13;0",
-							"left": 568,
+							"left": 808,
 							"top": 32,
 							"width": 81,
 							"height": 49,
@@ -509,7 +509,7 @@
 									},
 									"visible": false,
 									"font": "Arial;13;0",
-									"left": 622,
+									"left": 862,
 									"top": 89,
 									"height": 13,
 									"alpha": 1.5707963267948966,
@@ -528,7 +528,7 @@
 								"$ref": "AAAAAAGUinvNeo3kQxo="
 							},
 							"lineStyle": 2,
-							"points": "608:80;608:112",
+							"points": "848:80;848:112",
 							"nameLabel": {
 								"$ref": "AAAAAAGUinyar43zFDc="
 							}
@@ -551,8 +551,8 @@
 									},
 									"fillColor": "#d8f2ff",
 									"font": "Arial;13;0",
-									"left": 794,
-									"top": 218,
+									"left": 554,
+									"top": 250,
 									"width": 109,
 									"height": 26,
 									"text": "Process the Request",
@@ -561,8 +561,8 @@
 							],
 							"fillColor": "#d8f2ff",
 							"font": "Arial;13;0",
-							"left": 784,
-							"top": 208,
+							"left": 544,
+							"top": 240,
 							"width": 129,
 							"height": 49,
 							"nameLabel": {
@@ -587,8 +587,8 @@
 									},
 									"fillColor": "#d8f2ff",
 									"font": "Arial;13;0",
-									"left": 554,
-									"top": 218,
+									"left": 314,
+									"top": 250,
 									"width": 109,
 									"height": 26,
 									"text": "Output the Result from Memory",
@@ -597,8 +597,8 @@
 							],
 							"fillColor": "#d8f2ff",
 							"font": "Arial;13;0",
-							"left": 544,
-							"top": 208,
+							"left": 304,
+							"top": 240,
 							"width": 129,
 							"height": 49,
 							"nameLabel": {
@@ -623,8 +623,8 @@
 									},
 									"fillColor": "#fff5d8",
 									"font": "Arial;13;0",
-									"left": 578,
-									"top": 298,
+									"left": 338,
+									"top": 330,
 									"width": 61,
 									"height": 19,
 									"text": "Response",
@@ -633,8 +633,8 @@
 							],
 							"fillColor": "#fff5d8",
 							"font": "Arial;13;0",
-							"left": 568,
-							"top": 288,
+							"left": 328,
+							"top": 320,
 							"width": 81,
 							"height": 46,
 							"nameLabel": {
@@ -662,8 +662,8 @@
 									},
 									"visible": false,
 									"font": "Arial;13;0",
-									"left": 622,
-									"top": 265,
+									"left": 382,
+									"top": 297,
 									"height": 13,
 									"alpha": 1.5707963267948966,
 									"distance": 15,
@@ -681,7 +681,7 @@
 								"$ref": "AAAAAAGUin4Xh44SdMo="
 							},
 							"lineStyle": 2,
-							"points": "608:256;608:288",
+							"points": "368:288;368:320",
 							"nameLabel": {
 								"$ref": "AAAAAAGUin/kQY4pBWs="
 							}
@@ -707,8 +707,8 @@
 									},
 									"visible": false,
 									"font": "Arial;13;0",
-									"left": 727,
-									"top": 241,
+									"left": 487,
+									"top": 273,
 									"height": 13,
 									"alpha": 1.5707963267948966,
 									"distance": 15,
@@ -726,7 +726,7 @@
 								"$ref": "AAAAAAGUinzIDo37u1M="
 							},
 							"lineStyle": 2,
-							"points": "784:232;672:232",
+							"points": "544:264;432:264",
 							"nameLabel": {
 								"$ref": "AAAAAAGUioA8444zjug="
 							}
@@ -749,7 +749,7 @@
 									},
 									"fillColor": "#d8f2ff",
 									"font": "Arial;13;0",
-									"left": 794,
+									"left": 554,
 									"top": 122,
 									"width": 109,
 									"height": 26,
@@ -759,7 +759,7 @@
 							],
 							"fillColor": "#d8f2ff",
 							"font": "Arial;13;0",
-							"left": 784,
+							"left": 544,
 							"top": 112,
 							"width": 129,
 							"height": 49,
@@ -788,8 +788,8 @@
 									},
 									"visible": false,
 									"font": "Arial;13;0",
-									"left": 728,
-									"top": 115,
+									"left": 847,
+									"top": 273,
 									"height": 13,
 									"alpha": 1.5707963267948966,
 									"distance": 15,
@@ -801,13 +801,13 @@
 							],
 							"font": "Arial;13;0",
 							"head": {
-								"$ref": "AAAAAAGUioFC/o5B7yY="
+								"$ref": "AAAAAAGUinzIDo37u1M="
 							},
 							"tail": {
 								"$ref": "AAAAAAGUinrCJo3MCNs="
 							},
 							"lineStyle": 2,
-							"points": "672:136;784:136",
+							"points": "848:160;848:264;672:264",
 							"nameLabel": {
 								"$ref": "AAAAAAGUioIqLo5Qm9Q="
 							}
@@ -833,8 +833,8 @@
 									},
 									"visible": false,
 									"font": "Arial;13;0",
-									"left": 862,
-									"top": 177,
+									"left": 728,
+									"top": 115,
 									"height": 13,
 									"alpha": 1.5707963267948966,
 									"distance": 15,
@@ -846,13 +846,13 @@
 							],
 							"font": "Arial;13;0",
 							"head": {
-								"$ref": "AAAAAAGUinzIDo37u1M="
+								"$ref": "AAAAAAGUinrCJo3MCNs="
 							},
 							"tail": {
 								"$ref": "AAAAAAGUioFC/o5B7yY="
 							},
 							"lineStyle": 2,
-							"points": "848:160;848:208",
+							"points": "672:136;784:136",
 							"nameLabel": {
 								"$ref": "AAAAAAGUioI4YY5ZWVs="
 							}
@@ -875,8 +875,8 @@
 									},
 									"fillColor": "#d8f2ff",
 									"font": "Arial;13;0",
-									"left": 314,
-									"top": 218,
+									"left": 74,
+									"top": 250,
 									"width": 109,
 									"height": 26,
 									"text": "Reset the Processor State",
@@ -885,8 +885,8 @@
 							],
 							"fillColor": "#d8f2ff",
 							"font": "Arial;13;0",
-							"left": 304,
-							"top": 208,
+							"left": 64,
+							"top": 240,
 							"width": 129,
 							"height": 49,
 							"nameLabel": {
@@ -914,8 +914,8 @@
 									},
 									"visible": false,
 									"font": "Arial;13;0",
-									"left": 487,
-									"top": 241,
+									"left": 247,
+									"top": 273,
 									"height": 13,
 									"alpha": 1.5707963267948966,
 									"distance": 15,
@@ -933,7 +933,7 @@
 								"$ref": "AAAAAAGUin4Xh44SdMo="
 							},
 							"lineStyle": 2,
-							"points": "544:232;432:232",
+							"points": "304:264;192:264",
 							"nameLabel": {
 								"$ref": "AAAAAAGUioPWS45wJiA="
 							}
@@ -960,7 +960,7 @@
 									"visible": false,
 									"font": "Arial;13;0",
 									"left": 17,
-									"top": 133,
+									"top": 153,
 									"height": 13,
 									"alpha": 1.5707963267948966,
 									"distance": 15,
@@ -978,7 +978,7 @@
 								"$ref": "AAAAAAGUioOAIo5kpEo="
 							},
 							"lineStyle": 2,
-							"points": "304:232;32:232;32:48;104:48",
+							"points": "64:272;32:272;32:48;80:48",
 							"nameLabel": {
 								"$ref": "AAAAAAGUioQNG4554oA="
 							}
@@ -991,11 +991,11 @@
 							},
 							"fillColor": "#ffd8d8",
 							"font": "Arial;13;0",
-							"left": 712,
-							"top": 48,
+							"left": 424,
+							"top": 176,
 							"width": 129,
 							"height": 38,
-							"text": "The input flag has now been cleared."
+							"text": "The boot flag has now been cleared."
 						},
 						{
 							"_type": "UMLNoteLinkView",
@@ -1005,13 +1005,70 @@
 							},
 							"font": "Arial;13;0",
 							"head": {
-								"$ref": "AAAAAAGUioIqLo5P6QM="
+								"$ref": "AAAAAAGUint0sI3b/7M="
 							},
 							"tail": {
 								"$ref": "AAAAAAGUirjIUo7aPO0="
 							},
-							"lineStyle": 1,
-							"points": "762:86;728:136"
+							"points": "488:175;488:137"
+						},
+						{
+							"_type": "UMLNoteView",
+							"_id": "AAAAAAGVPzDhwH3Pw3w=",
+							"_parent": {
+								"$ref": "AAAAAAGUinK72o1CBGs="
+							},
+							"fillColor": "#ffd8d8",
+							"font": "Arial;13;0",
+							"left": 664,
+							"top": 176,
+							"width": 129,
+							"height": 38,
+							"text": "The data flag has now been set."
+						},
+						{
+							"_type": "UMLNoteLinkView",
+							"_id": "AAAAAAGVPzLxt33ayNw=",
+							"_parent": {
+								"$ref": "AAAAAAGUinK72o1CBGs="
+							},
+							"font": "Arial;13;0",
+							"head": {
+								"$ref": "AAAAAAGUioI4YY5YP8c="
+							},
+							"tail": {
+								"$ref": "AAAAAAGVPzDhwH3Pw3w="
+							},
+							"points": "728:175;728:137"
+						},
+						{
+							"_type": "UMLNoteView",
+							"_id": "AAAAAAGVPzObLH3dw7c=",
+							"_parent": {
+								"$ref": "AAAAAAGUinK72o1CBGs="
+							},
+							"fillColor": "#ffd8d8",
+							"font": "Arial;13;0",
+							"left": 688,
+							"top": 304,
+							"width": 129,
+							"height": 41,
+							"text": "The data flag has now been cleared."
+						},
+						{
+							"_type": "UMLNoteLinkView",
+							"_id": "AAAAAAGVPzTHcn3u9rE=",
+							"_parent": {
+								"$ref": "AAAAAAGUinK72o1CBGs="
+							},
+							"font": "Arial;13;0",
+							"head": {
+								"$ref": "AAAAAAGUioIqLo5P6QM="
+							},
+							"tail": {
+								"$ref": "AAAAAAGVPzObLH3dw7c="
+							},
+							"points": "752:303;752:264;759:264"
 						}
 					]
 				},
@@ -1044,7 +1101,7 @@
 					"_parent": {
 						"$ref": "AAAAAAGUinK72o1Bjzc="
 					},
-					"name": "Input Flag Set?",
+					"name": "Boot Flag Set?",
 					"ownedElements": [
 						{
 							"_type": "FCFlow",
@@ -1094,7 +1151,7 @@
 								"$ref": "AAAAAAGUingaTo2gR5Y="
 							},
 							"target": {
-								"$ref": "AAAAAAGUinrCJo3KyjY="
+								"$ref": "AAAAAAGUioFC/Y4//9Q="
 							}
 						}
 					]
@@ -1140,7 +1197,7 @@
 								"$ref": "AAAAAAGUinrCJo3KyjY="
 							},
 							"target": {
-								"$ref": "AAAAAAGUioFC/Y4//9Q="
+								"$ref": "AAAAAAGUinzIDY35wHM="
 							}
 						}
 					]
@@ -1253,7 +1310,7 @@
 								"$ref": "AAAAAAGUioFC/Y4//9Q="
 							},
 							"target": {
-								"$ref": "AAAAAAGUinzIDY35wHM="
+								"$ref": "AAAAAAGUinrCJo3KyjY="
 							}
 						}
 					]
