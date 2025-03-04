@@ -68,3 +68,35 @@ account the value of the carry flag `FC` from the previous operation.
  * `FC -> Rx`
 
 ![Unary Unit Design](https://raw.githubusercontent.com/wiki/craterdog/go-simple-processor/docs/images/Unary%20Unit%20Design.jpg)
+
+### Additional Components
+The four subunits within the ALU utilize some additional components for specific
+tasks.
+
+#### Sign Detector
+A sign detector is used to determine whether a result is negative, zero, or
+positive.
+
+![Sign Detector Design](https://raw.githubusercontent.com/wiki/craterdog/go-simple-processor/docs/images/Sign%20Detector%20Design.jpg)
+
+#### Full Adder
+A full adder returns the sum of two 16 bit data values plus the carry in flag
+`FC` and sets the carry out flag `FC` and overflow flag `FV` based on the
+result.
+
+![Full Adder Design](https://raw.githubusercontent.com/wiki/craterdog/go-simple-processor/docs/images/Full%20Adder%20Design.jpg)
+
+#### Bit Shifter
+A bit shifter shifts a 16 bit data value either right or left by one bit.  If
+shifted to the right, the sign may be extended or the current value of the carry
+flag `FC` may be shifted in on the left.  If shifted to the left, the current
+value of the carry `FC` flag is shifted in on the right.
+
+![Bit Shifter Design](https://raw.githubusercontent.com/wiki/craterdog/go-simple-processor/docs/images/Bit%20Shifter%20Design.jpg)
+
+#### True Random Number Generator
+A true random number generator (TRNG) is a combination of analog and digital
+circuitry that generates bits that are statistically random.  These bits are
+used to define a random data value and an associated random carry flag `FC` bit
+and the resulting `FV`, `FN` and `FZ` flags values.
+
