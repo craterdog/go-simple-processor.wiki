@@ -11,25 +11,34 @@ The instruction set for this processor consists of 43 instructions and one
 pseudo instruction (`SKIP`) which is equivalent to the `JUMP BY 1` instruction
 (the traditional "NOP" instruction).
 
-Except during the boot process (i.e. `FB` is `TRUE`) the `Rz` register cannot be
+Except during the boot process (i.e. `FB` is true) the `Rz` register cannot be
 any of the system registers to ensure the integrity of the processor.  The `Rx`
 and `Ry` registers may be any of the eight registers.  Similarly, only the user
 status flags may be set or cleared, again to ensure the integrity of the
 processor.
 
+#### Control Instructions
+The control instructions set the program counter `PC` to a new location in
+memory.  This setting of the program counter may be conditional on the current
+value of one of the status flags.  The user status flags may also be set,
+cleared or flipped beforehand.  The system status flags cannot be modified.
+
 | Mnemonic                    | Instruction        | Description
 |-----------------------------|--------------------|--------------------------------|
-| **Control Operations**      | `00--------------` | Modify the program counter.    |
 | `SKIP`                      | `0000000000000000` | Do nothing.                    |
 | `JUMP BY offset`            | `000ooooooooooooo` | Jump by `[-4096..4095]`.       |
 | `JUMP BY offset ON Fn`      | `001nnnnooooooooo` | Jump by `[-256..255]` if true. |
-|                     | | |
-| **Flag Operations**         | `01--------------` | Modify the status flags.       |
 | `CLEAR Fn`                  | `0100nnn---------` | Set flag `F[1..7C]` to false.  |
 | `SET Fn`                    | `0101nnn---------` | Set flag `F[1..7C]` to true.   |
 | `FLIP Fn`                   | `0110nnn---------` | Invert flag `F[1..7C]`.        |
-|                           | | |
-| **Unary Operations**        | `1000------------` | Operate on a single value.     |
+
+#### Unary Instructions
+The unary instructions instruct the ALU which unary operations to perform
+optionally including the carry flag `FC`.  The result of each operation is
+stored in a register.
+
+| Mnemonic                    | Instruction        | Description
+|-----------------------------|--------------------|--------------------------------|
 | `Rz := RANDOM`              | `1000000------zzz` | Put a random number in `Rz`.   |
 | `Rz := 1`                   | `1000001------zzz` | Put `0x0001` in `Rz`.          |
 | `Rz := Rx`                  | `1000010xxx---zzz` | Put the value of `Rx` in `Rz`. |
@@ -38,8 +47,14 @@ processor.
 | `Rz := Rx / 2`              | `1000101xxx---zzz` | `Rx` shifted right with sign.  |
 | `Rz := Rx <- FC`            | `1000110xxx---zzz` | `Rx` shifted left with carry.  |
 | `Rz := FC -> Rx`            | `1000111xxx---zzz` | `Rx` shifted right with carry. |
-|                           | | |
-| **Binary Operations**       | `1001------------` | Operate on two values.         |
+
+#### Binary Instructions
+The binary instructions instruct the ALU which binary operations to perform
+optionally including the carry flag `FC`.  The result of each operation is
+stored in a register.
+
+| Mnemonic                    | Instruction        | Description
+|-----------------------------|--------------------|--------------------------------|
 | `Rz := Rx + 1`              | `1001000xxx---zzz` | Put `Rx` plus `1` in `Rz`.     |
 | `Rz := Rx - 1`              | `1001001xxx---zzz` | Put `Rx` minus `1` in `Rz`.    |
 | `Rz := Rx + 2`              | `1001010xxx---zzz` | Put `Rx` plus `2` in `Rz`.     |
@@ -48,8 +63,14 @@ processor.
 | `Rz := Rx - 4`              | `1001101xxx---zzz` | Put `Rx` minus `4` in `Rz`.    |
 | `Rz := Rx + Ry + FC`        | `1001110xxx---zzz` | Put `Rx` plus `Ry` in `Rz`.    |
 | `Rz := Rx - Ry - FC`        | `1001111xxx---zzz` | Put `Rx` minus `Ry` in `Rz`.   |
-|                           | | |
-| **Boolean Operations**      | `1010------------` | Return a boolean value.        |
+
+#### Boolean Instructions
+The boolean instructions instruct the ALU which boolean operations to perform.
+The result of each operation is a boolean value (`TRUE` or `FALSE`) and is
+stored in a register.
+
+| Mnemonic                    | Instruction        | Description
+|-----------------------------|--------------------|--------------------------------|
 | `Rz := FALSE`               | `1010000------zzz` | Put `0x0000` in `Rz`.          |
 | `Rz := Rx << Ry`            | `1010001xxxyyyzzz` | `Rx` is less than `Ry`.        |
 | `Rz := Rx == Ry`            | `1010010xxxyyyzzz` | `Rx` is equal to `Ry`.         |
@@ -58,8 +79,14 @@ processor.
 | `Rz := Rx <> Ry`            | `1010101xxxyyyzzz` | `Rx` is not equal to `Ry`.     |
 | `Rz := Rx >= Ry`            | `1010110xxxyyyzzz` | `Rx` is not less than `Ry`.    |
 | `Rz := TRUE`                | `1010111------zzz` | Put `0xFFFF` in `Rz`.          |
-|                        | | |
-| **Logic Operations**        | `1011------------` | Perform bit-wise logic.        |
+
+#### Logic Instructions
+The logic instructions instruct the ALU which bit-wise operations to perform on
+the data values stored in two registers.  The result of each operation is stored
+in another register.
+
+| Mnemonic                    | Instruction        | Description
+|-----------------------------|--------------------|--------------------------------|
 | `Rz := Rx AND Ry`           | `1011000xxxyyyzzz` | Perform a bit-wise AND.        |
 | `Rz := NOT (Rx AND Ry)`     | `1011001xxxyyyzzz` | Perform a bit-wise NAND.       |
 | `Rz := Rx SAN Ry`           | `1011010xxxyyyzzz` | Perform a bit-wise SAN.        |
@@ -68,8 +95,14 @@ processor.
 | `Rz := NOT (Rx IOR Ry)`     | `1011101xxxyyyzzz` | Perform a bit-wise NIOR.       |
 | `Rz := Rx XOR Ry`           | `1011110xxxyyyzzz` | Perform a bit-wise XOR.        |
 | `Rz := NOT (Rx XOR Ry)`     | `1011111xxxyyyzzz` | Perform a bit-wise NXOR.       |
-|                       | | |
-| **Memory Operations**       | `11--------------` | Access memory.                 |
+
+#### Memory Instructions
+The memory instructions are used to read data from, and write data to, specific
+memory locations.  They are also used to read in a web request and write out the
+generated response.
+
+| Mnemonic                    | Instruction        | Description
+|-----------------------------|--------------------|--------------------------------|
 | `Rz <- INPUT`               | `1100001------zzz` | Read `Rz` from input.          |
 | `Ry -> OUTPUT`              | `1101010---yyy---` | Write `Ry` to output.          |
 | `Rz <- constant`            | `1110001------zzz` | Load `Rz` with constant.       |
