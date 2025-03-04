@@ -83,9 +83,3 @@ import (
 To view detailed information about any part of this processor architecture click
 on the links listed in the side bar in the upper right corner [↗️](Home) of this
 page.
-
-### Contributing
-Project contributors are always welcome. Check out the contributing guidelines
-[here](https://github.com/craterdog/go-simple-processor/blob/main/.github/CONTRIBUTING.md).
-
-<H5 align="center"> Copyright © 2009-2025. Crater Dog Technologies™. All rights reserved. </H5>
