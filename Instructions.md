@@ -31,7 +31,7 @@ processor.
 |                           | | |
 | **Unary Operations**        | `1000------------` | Operate on a single value.     |
 | `Rz := RANDOM`              | `1000000------zzz` | Put a random number in `Rz`.   |
-| `Rz := 1`                   | `1000001------zzz` | Put `1` in `Rz`.               |
+| `Rz := 1`                   | `1000001------zzz` | Put `0x0001` in `Rz`.          |
 | `Rz := Rx`                  | `1000010xxx---zzz` | Put the value of `Rx` in `Rz`. |
 | `Rz := NOT Rx`              | `1000011xxx---zzz` | One's complement of `Rx`.      |
 | `Rz := -Rx`                 | `1000100xxx---zzz` | Two's complement of `Rx`.      |
@@ -50,14 +50,14 @@ processor.
 | `Rz := Rx - Ry - FC`        | `1001111xxx---zzz` | Put `Rx` minus `Ry` in `Rz`.   |
 |                           | | |
 | **Boolean Operations**      | `1010------------` | Return a boolean value.        |
-| `Rz := FALSE`               | `1010000------zzz` | Put `0` in `Rz`.               |
+| `Rz := FALSE`               | `1010000------zzz` | Put `0x0000` in `Rz`.          |
 | `Rz := Rx << Ry`            | `1010001xxxyyyzzz` | `Rx` is less than `Ry`.        |
 | `Rz := Rx == Ry`            | `1010010xxxyyyzzz` | `Rx` is equal to `Ry`.         |
 | `Rz := Rx <= Ry`            | `1010011xxxyyyzzz` | `Rx` is not greater than `Ry`. |
 | `Rz := Rx >> Ry`            | `1010100xxxyyyzzz` | `Rx` is greater than `Ry`.     |
 | `Rz := Rx <> Ry`            | `1010101xxxyyyzzz` | `Rx` is not equal to `Ry`.     |
 | `Rz := Rx >= Ry`            | `1010110xxxyyyzzz` | `Rx` is not less than `Ry`.    |
-| `Rz := TRUE`                | `1010111------zzz` | Put `-1` in `Rz`.              |
+| `Rz := TRUE`                | `1010111------zzz` | Put `0xFFFF` in `Rz`.          |
 |                        | | |
 | **Logic Operations**        | `1011------------` | Perform bit-wise logic.        |
 | `Rz := Rx AND Ry`           | `1011000xxxyyyzzz` | Perform a bit-wise AND.        |
