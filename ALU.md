@@ -63,8 +63,8 @@ account the value of the carry flag `FC` from the previous operation.
  * `Rx`
  * `NOT Rx`
  * `-Rx`
+ * `Rx / 2`
  * `Rx <- FC`
- * `Rx -> FC`
  * `FC -> Rx`
 
 ![Unary Unit Design](https://raw.githubusercontent.com/wiki/craterdog/go-simple-processor/docs/images/Unary%20Unit%20Design.jpg)
