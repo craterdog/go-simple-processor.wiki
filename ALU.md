@@ -30,14 +30,14 @@ in the `X` and `Y` registers:
 
 #### Boolean Unit
 The boolean unit implements logical operations that return a boolean value result:
- * `FALSE`: `0x0000`
+ * `FALSE` (i.e. `0x0000`)
  * `Rx << Ry`
  * `Rx == Ry`
  * `Rx <= Ry`
  * `Rx >> Ry`
  * `Rx <> Ry`
  * `Rx >= Ry`
- * `TRUE`: `0xFFFF`
+ * `TRUE` (i.e. `0xFFFF`)
 
 ![Boolean Unit Design](https://raw.githubusercontent.com/wiki/craterdog/go-simple-processor/docs/images/Boolean%20Unit%20Design.jpg)
 
