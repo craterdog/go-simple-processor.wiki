@@ -25,8 +25,8 @@ The status register `ST` contains a set of user settable boolean flags and a
 set of flags that represent the current system status.
 
 #### User Settable
- * `Fn` {general purpose user flags: `F1` - `F7` which are setable}
- * `FC` {carry flag which is setable}
+ * `Fn` {general purpose user flags: `F1` - `F7` which are settable}
+ * `FC` {carry flag which is settable}
 
 #### System Status
  * `FV` {overflow flag}
