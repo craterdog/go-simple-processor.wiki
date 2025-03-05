@@ -14,8 +14,6 @@ Functions or Azure Functions that execute a function for each web request that i
 received.  These architectures don't require the overhead of an operating system
 running on a traditional microprocessor.
 
-This project also provides a Go based simulator for the simple processor.
-
 ### Architecture
 This simple processor architecture is made up of two major components—the
 Central Processing Unit (CPU) and the Memory Unit, both using 16 bit words and
