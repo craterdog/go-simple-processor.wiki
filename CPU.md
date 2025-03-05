@@ -35,4 +35,6 @@ The registers maintain the state of the system and program state.
 
 #### ALU
 The arithmetic/logic unit (ALU) implements the arithmetic and logical operations
-required by most of the instructions.  For details click [here](ALU).
+required by most of the instructions.
+
+![ALU Design](https://raw.githubusercontent.com/wiki/craterdog/go-simple-processor/docs/images/ALU%20Design.jpg)
