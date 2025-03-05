@@ -21,25 +21,6 @@ memory addressing.
 
 ![Architecture Model](https://raw.githubusercontent.com/wiki/craterdog/go-simple-processor/docs/images/Processor%20Architecture.jpg)
 
-#### Registers
- * `Rn` {general purpose registers: `R1` - `R4`}
- * `PC` {program counter containing the address of the current instruction}
- * `IR` {instruction register containing the instruction being executed}
- * `DA` {address register containing the start of the data memory}
- * `ST` {status register containing nine system flags and seven user flags}
-
-#### Flags
- * `Fn` {general purpose user flags: `F1` - `F7` which are setable}
- * `FC` {carry flag which is setable}
- * `FV` {overflow flag}
- * `FN` {negative result flag}
- * `FZ` {zero result flag}
- * `FB` {boot mode flag}
- * `FD` {data mode flag}
- * `FI` {I/O error flag}
- * `FA` {address error flag}
- * `FP` {permission error flag}
-
 #### Memory
  * 64K of addressable words {`0x0000` - `0xFFFF`}
  * 1 word = 16 bits
