@@ -31,15 +31,18 @@ memory addressing.
 ### Instruction Set
 The instruction set for this processor is made up of four types of instructions.
 
-#### Control Instructions
-Each control instruction determines where the next instruction to be executed is
-located in memory.  The location may be fixed or depend on the whether or not a
-particular status flag has been set.
+#### Processor Control Instructions
+A processor control instruction determines where the next instruction to be
+executed is located in memory.
 
 #### Status Flag Instructions
 The status flag instructions allow a program to modify the state of the user
 status flags: `F1` - `F7` and the carry flag `FC` which is used for both
 arithmetic operations and bit shifting operations.
+
+The current value of any status flag may be used to determine whether or not
+the next instruction in memory will be executed, or if the location of the next
+is some positive or negative offset from the current instruction in memory.
 
 #### Arithmetic/Logic Instructions
 The arithmetic and logic instructions utilize the ALU to perform operations that
