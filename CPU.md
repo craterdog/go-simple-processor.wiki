@@ -1,4 +1,4 @@
-<img src="https://craterdog.com/images/CraterDog.png" width="50%">
+<img src="https://craterdog.com/images/CraterDog.png" width="30%">
 
 ### Overview
 The "brain" of the processor is the central processing unit (CPU).  It retrieves
