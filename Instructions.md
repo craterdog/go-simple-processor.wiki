@@ -19,18 +19,24 @@ processor.
 
 #### Control Instructions
 The control instructions set the program counter `PC` to a new location in
-memory.  This setting of the program counter may be conditional on the current
-value of one of the status flags.  The user status flags may also be set,
-cleared or flipped beforehand.  The system status flags cannot be modified.
+memory.
 
 | Mnemonic                    | Instruction        | Description
 |-----------------------------|--------------------|--------------------------------|
 | `SKIP`                      | `0000000000000000` | Do nothing.                    |
-| `JUMP BY offset`            | `000ooooooooooooo` | Jump by `[-4096..4095]`.       |
-| `JUMP BY offset ON Fn`      | `001nnnnooooooooo` | Jump by `[-256..255]` if true. |
-| `CLEAR Fn`                  | `0100nnn---------` | Set flag `F[1..7C]` to false.  |
-| `SET Fn`                    | `0101nnn---------` | Set flag `F[1..7C]` to true.   |
-| `FLIP Fn`                   | `0110nnn---------` | Invert flag `F[1..7C]`.        |
+| `JUMP BY offset`            | `00oooooooooooooo` | Jump by `[-8192..8191]`.       |
+
+#### Status Instructions
+The status instructions operate are associated with a status flag.  They can
+cause the program counter to be modified by an offset if a specified status flag
+is true.  The user status flags may also be set or cleared.  The system status
+flags cannot be explicitly modified.
+
+| Mnemonic                    | Instruction        | Description
+|-----------------------------|--------------------|--------------------------------|
+| `BRANCH ON Fn BY offset`    | `010nnnnooooooooo` | If `Fn` jump by `[-256..255]`. |
+| `CLEAR Fn`                  | `0110nnn---------` | Set flag `F[1..7C]` to false.  |
+| `SET Fn`                    | `0111nnn---------` | Set flag `F[1..7C]` to true.   |
 
 #### Unary Instructions
 The unary instructions instruct the ALU which unary operations to perform
