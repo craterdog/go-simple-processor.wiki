@@ -27,10 +27,10 @@ memory.
 | `JUMP BY offset`            | `00oooooooooooooo` | Jump by `[-8192..8191]`.       |
 
 #### Status Instructions
-The status instructions operate are associated with a status flag.  They can
-cause the program counter to be modified by an offset if a specified status flag
-is true.  The user status flags may also be set or cleared.  The system status
-flags cannot be explicitly modified.
+The status instructions are associated with a status flag.  They may cause the
+program counter to be modified by an offset if a specified status flag is true.
+The user status flags may be set or cleared.  The system status flags can only
+be modified indirectly as the result of another instruction.
 
 | Mnemonic                    | Instruction        | Description
 |-----------------------------|--------------------|--------------------------------|
@@ -39,9 +39,9 @@ flags cannot be explicitly modified.
 | `SET Fn`                    | `0111nnn---------` | Set flag `F[1..7C]` to true.   |
 
 #### Unary Instructions
-The unary instructions instruct the ALU which unary operations to perform
-optionally including the carry flag `FC`.  The result of each operation is
-stored in a register.
+The unary instructions tell the ALU which unary operations to perform—optionally
+involving the carry flag `FC`.  The result of each operation is stored in a
+register.
 
 | Mnemonic                    | Instruction        | Description
 |-----------------------------|--------------------|--------------------------------|
@@ -55,8 +55,8 @@ stored in a register.
 | `Rz := FC -> Rx`            | `1000111xxx---zzz` | `Rx` shifted right with carry. |
 
 #### Binary Instructions
-The binary instructions instruct the ALU which binary operations to perform
-optionally including the carry flag `FC`.  The result of each operation is
+The binary instructions tell the ALU which binary operations to perform—again
+optionally involving the carry flag `FC`.  The result of each operation is
 stored in a register.
 
 | Mnemonic                    | Instruction        | Description
@@ -71,7 +71,7 @@ stored in a register.
 | `Rz := Rx - Ry - FC`        | `1001111xxx---zzz` | Put `Rx` minus `Ry` in `Rz`.   |
 
 #### Boolean Instructions
-The boolean instructions instruct the ALU which boolean operations to perform.
+The boolean instructions tell the ALU which boolean operations to perform.
 The result of each operation is a boolean value (`TRUE` or `FALSE`) and is
 stored in a register.
 
@@ -87,9 +87,9 @@ stored in a register.
 | `Rz := TRUE`                | `1010111------zzz` | Put `0xFFFF` in `Rz`.          |
 
 #### Logic Instructions
-The logic instructions instruct the ALU which bit-wise operations to perform on
-the data values stored in two registers.  The result of each operation is stored
-in another register.
+The logic instructions tell the ALU which bit-wise operations to perform on the
+data values stored in two registers.  The result of each operation is stored in
+a third register.
 
 | Mnemonic                    | Instruction        | Description
 |-----------------------------|--------------------|--------------------------------|
