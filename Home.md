@@ -7,12 +7,14 @@ This project defines the design and instruction set for a simple 16 bit parallel
 processor whose purpose is to handle the processing of one request from an
 external source and resulting in one response back to the external source.
 
-![Processor Flow](https://raw.githubusercontent.com/wiki/craterdog/go-simple-processor/docs/images/Processor%20Flow.jpg)
+![Processor State Machine](https://raw.githubusercontent.com/wiki/craterdog/go-simple-processor/docs/images/Processor%20State%20Machine.jpg)
 
 It is ideal for the latest cloud-based web-service architectures like AWS Lambda
 Functions or Azure Functions that execute a function for each web request that is
 received.  These architectures don't require the overhead of an operating system
-running on a traditional microprocessor.
+running on a traditional complex microprocessor.
+
+![Processor Flow](https://raw.githubusercontent.com/wiki/craterdog/go-simple-processor/docs/images/Processor%20Flow.jpg)
 
 ### Architecture
 This simple processor architecture is made up of two major components—the
