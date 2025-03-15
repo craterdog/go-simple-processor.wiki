@@ -23,12 +23,47 @@ memory addressing.
 
 ![Architecture Model](https://raw.githubusercontent.com/wiki/craterdog/go-simple-processor/docs/images/Processor%20Architecture.jpg)
 
+The architecture diagram shows an example of the state of the processor while
+processing a request.
+
+#### Controller
+The controller interprets each instruction and delegates the associated tasks
+to the other parts of the processor as needed.
+
+#### Registers
+The current state of the processor is maintained in eight registers:
+ * `R1` - `R4` are general purpose registers for storing the addresses and
+   values used during the handling of a request.
+ * `PC` - `ST` are system registers and are not generally accessible by the
+   handler code.
+
+#### ALU
+The controller delegates most mathematical functions to the arithmetic/logic
+unit (ALU).
+
 #### Memory
- * 64K of addressable words {`0x0000` - `0xFFFF`}
- * 1 word = 16 bits
- * Address `0x0000` is for I/O {readable and writable}
- * Addresses `0x0001` - `0x0007` are the persistent, read-only boot instructions
- * Addresses `0x0008` - `0xFFFF` are random access memory (RAM)
+The processor memory is made up of 64K of addressable words {`0x0000` -
+`0xFFFF`} where one word is 16 bits.
+
+The first address `0x0000` in memory is mapped to the external I/O buffer.  It
+is used to input the handler code, the request input, and return the generated
+result output.  This address can be read from or written to depending on the
+current state of the system status flags in the `ST` register.
+
+Addresses `0x0001 - 0x0007` contain the read-only bootstrap code.  Notice that
+the actual bootstrap code is only seven instructions long because the design of
+the processor is so simple.  The remaining addresses are random access memory
+(RAM).
+
+The process flow diagram above includes a check for an instruction fault.  When
+this occurs a memory dump of the entire processor state is generated.  Since the
+I/O mapped address and the read-only bootstrap code are meaningless they are
+replaced in the memory dump by the values in the eight registers as follows:
+ * `0x0000` - `0x0007` contain the values currently stored in `R1` - `ST`
+ * `0x0008` - `0xFFFF` contain the current contents of the entire RAM.
+
+Therefore the resulting 64K word dump may be used to completely reproduce the
+state of the processor when the instruction fault occurred.
 
 ### Instruction Set
 The instruction set for this processor is made up of four types of instructions.
