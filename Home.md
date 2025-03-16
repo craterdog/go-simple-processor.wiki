@@ -38,8 +38,12 @@ The current state of the processor is maintained in eight registers:
    handler code.
 
 #### ALU
-The controller delegates most mathematical functions to the arithmetic/logic
-unit (ALU).
+The controller delegates most mathematical operations to the arithmetic/logic
+unit (ALU):
+ * Unary Operations
+ * Binary Operations
+ * Boolean Operations
+ * Logical Operations
 
 #### Memory
 The processor memory is made up of 64K of addressable words {`0x0000` -
