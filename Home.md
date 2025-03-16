@@ -77,9 +77,10 @@ The status flag instructions allow a program to modify the state of the user
 status flags: `F1` - `F7` and the carry flag `FC` which is used for both
 arithmetic operations and bit shifting operations.
 
-The current value of any status flag may be used to determine whether or not
-the next instruction in memory will be executed, or if the location of the next
-is some positive or negative offset from the current instruction in memory.
+The current value of any user or system status flag may be used to determine
+whether or not the next instruction in memory will be executed—or if the
+location of the next instruction is some positive or negative offset from the
+current instruction in memory.
 
 #### Arithmetic/Logic Instructions
 The arithmetic and logic instructions utilize the ALU to perform operations that
