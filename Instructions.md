@@ -38,9 +38,13 @@ be modified indirectly as the result of another instruction.
 | `CLEAR Fn`                  | `0110nnn---------` | Set flag `F[1..7C]` to false.  |
 | `SET Fn`                    | `0111nnn---------` | Set flag `F[1..7C]` to true.   |
 
-#### Unary Instructions
-The unary instructions tell the ALU which unary operations to perform—optionally
-involving the carry flag `FC`.  The result of each operation is stored in a
+#### ALU Instructions
+The arithmetic/logic unit instructions are split into four types of operations.
+
+**Unary Operations**
+
+Each unary operation tells the ALU which unary function to perform—optionally
+involving the carry flag `FC`.  The result of the function is stored in a
 register.
 
 | Mnemonic                    | Instruction        | Description
@@ -54,9 +58,10 @@ register.
 | `Rz := Rx <- FC`            | `1000110xxx---zzz` | `Rx` shifted left with carry.  |
 | `Rz := FC -> Rx`            | `1000111xxx---zzz` | `Rx` shifted right with carry. |
 
-#### Binary Instructions
-The binary instructions tell the ALU which binary operations to perform—again
-optionally involving the carry flag `FC`.  The result of each operation is
+**Binary Operations**
+
+Each binary operation tells the ALU which binary function to perform—again
+optionally involving the carry flag `FC`.  The result of the function is
 stored in a register.
 
 | Mnemonic                    | Instruction        | Description
@@ -70,9 +75,10 @@ stored in a register.
 | `Rz := Rx + Ry + FC`        | `1001110xxx---zzz` | Put `Rx` plus `Ry` in `Rz`.    |
 | `Rz := Rx - Ry - FC`        | `1001111xxx---zzz` | Put `Rx` minus `Ry` in `Rz`.   |
 
-#### Boolean Instructions
-The boolean instructions tell the ALU which boolean operations to perform.
-The result of each operation is a boolean value (`TRUE` or `FALSE`) and is
+**Boolean Operations**
+
+Each boolean operation tells the ALU which boolean function to perform.
+The result of the function is a boolean value (`TRUE` or `FALSE`) and is
 stored in a register.
 
 | Mnemonic                    | Instruction        | Description
@@ -86,9 +92,10 @@ stored in a register.
 | `Rz := Rx >= Ry`            | `1010110xxxyyyzzz` | `Rx` is not less than `Ry`.    |
 | `Rz := TRUE`                | `1010111------zzz` | Put `0xFFFF` in `Rz`.          |
 
-#### Logic Instructions
-The logic instructions tell the ALU which bit-wise operations to perform on the
-data values stored in two registers.  The result of each operation is stored in
+**Logic Operations**
+
+Each logic operation tells the ALU which bit-wise function to perform on the
+data values stored in two registers.  The result of the function is stored in
 a third register.
 
 | Mnemonic                    | Instruction        | Description
@@ -114,5 +121,5 @@ generated response.
 | `Rz <- constant`            | `1110001------zzz` | Load `Rz` with constant.       |
 | `Rz <- @(Rx)`               | `1110101xxx---zzz` | Load `Rz` from memory address. |
 | `Ry -> @(Rx)`               | `1111110xxxyyy---` | Store `Ry` in memory address.  |
-| `RESET`                     | `1111111111111111` | Reset CPU, I/O and memory.     |
+| `RESET`                     | `1111111111111111` | Reset registers and memory.    |
 

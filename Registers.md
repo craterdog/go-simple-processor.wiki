@@ -1,14 +1,14 @@
 <img src="https://craterdog.com/images/CraterDog.png" width="30%">
 
 ### Overview
-The CPU registers maintain the state of the program being executed.  The
-contents of each register is updated during the execution.
+The processor registers maintain the state of the request handler being
+executed.  The contents of each register is updated during the execution.
 
 ![Registers Design](https://raw.githubusercontent.com/wiki/craterdog/go-simple-processor/docs/images/Registers%20Design.jpg)
 
 ### Registers
 The registers are divided into two groups, a set of general purpose registers
-that are used by the program and a set of system registers that maintain the
+that are used by the handler and a set of system registers that maintain the
 state of the processor.
 
 #### General Purpose

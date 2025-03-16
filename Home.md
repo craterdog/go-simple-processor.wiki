@@ -17,9 +17,9 @@ running on a traditional complex microprocessor.
 ![Processor Flow](https://raw.githubusercontent.com/wiki/craterdog/go-simple-processor/docs/images/Processor%20Flow.jpg)
 
 ### Architecture
-This simple processor architecture is made up of two major components—the
-Central Processing Unit (CPU) and the Memory Unit, both using 16 bit words and
-memory addressing.
+This simple processor architecture is made up of several major components that
+can be grouped as related to either central processing or memory management,
+both using 16 bit words for data and memory addressing.
 
 ![Architecture Model](https://raw.githubusercontent.com/wiki/craterdog/go-simple-processor/docs/images/Processor%20Architecture.jpg)
 
@@ -73,8 +73,8 @@ A processor control instruction determines where the next instruction to be
 executed is located in memory.
 
 #### Status Flag Instructions
-The status flag instructions allow a program to modify the state of the user
-status flags: `F1` - `F7` and the carry flag `FC` which is used for both
+The status flag instructions allow a request handler to modify the state of the
+user status flags: `F1` - `F7` and the carry flag `FC` which is used for both
 arithmetic operations and bit shifting operations.
 
 The current value of any user or system status flag may be used to determine

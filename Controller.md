@@ -11,10 +11,11 @@ executes the instructions and write the resulting data back to the memory unit.
 The CPU reads instructions and data from the Memory Unit.  It then executes the
 instructions and write the resulting data back to the Memory Unit.  At a very
 high-level the pseudocode for this process is as follows:
-```go
+```c
 while notDone {
-    instruction = readData(counter++)  // Fetch the next instruction from memory.
-    execute(instruction)               // Execute the instruction.
+	PC = PC + 1      // Increment the program counter.
+	IR = memory[PC]  // Fetch the next instruction from memory.
+	execute(IR)      // Execute the instruction.
 }
 ```
 
@@ -76,87 +77,6 @@ func readData(address) data {
 In addition to the specialized registers, there are eight general purpose
 registers which programs can use to hold the values of variables.  Instructions
 involving registers are much faster than instructions that require memory access.
-
-#### Arithmetic/Logic Unit
-For instructions that require the manipulation of data in the general purpose
-registers the controller delegates these operations to the arithmetic/logic unit
-(ALU) which has the following subcomponents:
- * Assignment Unit - This unit handles the assignment of constants and register
-   values to a specified register.
- * Logical Unit - This unit handles the logical operations between the values in
-   two registers and places the result in a third register.
- * Relational Unit - This unit handles the relational operations between the
-   values in two registers and places the result in a third register.
- * Arithmetic Unit - This unit handles the shifting of a value in a register, or
-   arithmetic operations between the values in two registers and places the
-   result in another register.
-
-### Memory Unit
-The Memory Unit consists of 64K—16 bit memory registers.  The first register
-(0x0000) is actually connected to an external input/output buffer that is used
-to read or write one word (2 bytes) of data respectively depending on the
-operation.
-
-#### Memory Control Lines
-The Memory Unit is controlled by the four control lines (W, R, O, and I).
-The first two tell the memory unit when to read from or write to memory.
-
-|        Memory       |  R  |  W  |
-|---------------------|-----|-----|
-| do nothing          |  0  |  0  |
-| write to memory     |  0  |  1  |
-| read from memory    |  1  |  0  |
-| reset memory to 0's |  1  |  1  |
-
-If both the R and W lines are set to one, the memory unit resets RAM to all
-zeros.
-
-The second two control lines tell the memory unit to clear the input buffer,
-the output buffer, or both buffers.
-
-|     I/O Buffers     |  I  |  O  |
-|---------------------|-----|-----|
-| do nothing          |  0  |  0  |
-| clear output buffer |  0  |  1  |
-| clear input buffer  |  1  |  0  |
-| clear both buffers  |  1  |  1  |
-
-Setting all four control lines to one resets the entire memory unit so that it
-is ready to load a new program for execution.
-
-#### CPU Control Lines
-The CPU can be told when input and/or output buffers are ready to process data
-requests via two control lines (O and I) which may be set by the Memory Unit as
-follows:
-
-|      I/O Ready      |  I  |  O  |
-|---------------------|-----|-----|
-| neither is ready    |  0  |  0  |
-| output is allowed   |  0  |  1  |
-| input available     |  1  |  0  |
-| both are ready      |  1  |  1  |
-
-When input data is available, or the output data buffer has room for more data,
-the control line for that buffer is set to one to indicate to the CPU that it
-can be used.  Once the CPU has read all of the available data from the input
-buffer, or filled the output buffer with data, the control line for that buffer
-is set back to zero indicating that it is no longer ready.
-
-#### Boot ROM
-The first six memory registers (0x0000-0x0005) are read-only and contain the
-instructions for loading in the actual program to be executed.
-```
-R1 := 0x0000     ! The address of the I/O buffer.
-R2 := 0x0007     ! First available address in RAM.
-R3 <- @(R1)      ! Load an instruction from the input buffer.
-R3 -> @(R2)      ! Write the instruction to RAM.
-R2 := R2 + 1     ! Increment the address into RAM.
-JUMP BY -3 ON I  ! Repeat this if more input is available.
-```
-Notice that once the input available flag (I) is no longer true the next
-instruction executed is at address `0x0007` which is the first instruction that
-was loaded during the boot process.  From then on the loaded program is
-executing.
 
 ### Program Control
 The flow of control for a program is determined by the program counter (PC) and

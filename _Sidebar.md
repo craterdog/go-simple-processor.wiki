@@ -1,17 +1,6 @@
-* Architecture
-   * [CPU](CPU)
-   * [Memory](Memory)
-   * [Instructions](Instructions)
-* CPU
-   * [Controller](Controller)
-   * [Registers](Registers)
-   * [ALU](ALU)
-* Memory
-   * [I/O](IO)
-   * [ROM](ROM)
-   * [RAM](RAM)
-* Instructions
-   * [Control](Control)
-   * [Flags](Flags)
-   * [ALU](ALU)
-   * [Memory](Memory)
+[Architecture](Home)
+[Controller](Controller)
+[Registers](Registers)
+[ALU](ALU)
+[Memory](Memory)
+[Instructions](Instructions)
