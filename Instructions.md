@@ -127,6 +127,12 @@ a third register.
 | `Rz := Rx XOR Ry`           | `1011110xxxyyyzzz` | Perform a bit-wise XOR.        |
 | `Rz := NOT (Rx XOR Ry)`     | `1011111xxxyyyzzz` | Perform a bit-wise NXOR.       |
 
+Note, the `IOR` function is the same as the typical `OR` function but named
+as such to make it clear that it is an *inclusive or* rather than an
+*exclusive or* which is named `XOR`.  For clear definitions of each bit-wise
+logic definition refer to the iconography shown
+[here](https://raw.githubusercontent.com/wiki/craterdog/go-simple-processor/docs/images/Iconography.jpg).
+
 #### Memory Access Instructions
 The memory instructions are used to read data from, and write data to, specific
 memory locations.  They are also used to read in a web request and write out the
