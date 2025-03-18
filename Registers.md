@@ -11,14 +11,14 @@ The registers are divided into two groups, a set of general purpose registers
 that are used by the handler and a set of system registers that maintain the
 state of the processor.
 
+#### System State
+ * `ST` {status register containing the system flags and user flags}
+ * `DA` {address register containing the first address of data memory}
+ * `IR` {instruction register containing the instruction being executed}
+ * `PC` {program counter containing the address of the next instruction}
+
 #### General Purpose
  * `Rn` {general purpose registers: `R1` - `R4`}
- * `PC` {program counter containing the address of the current instruction}
-
-#### System State
- * `IR` {instruction register containing the instruction being executed}
- * `DA` {address register containing the first address of data memory}
- * `ST` {status register containing nine system flags and seven user flags}
 
 ### Flags
 The status register `ST` contains a set of user settable boolean flags and a
