@@ -87,8 +87,8 @@ stored in a register.
 | `Rz := Rx - 2`              | `1001011xxx---zzz` | Put `Rx` minus `2` in `Rz`.    |
 | `Rz := Rx + 4`              | `1001100xxx---zzz` | Put `Rx` plus `4` in `Rz`.     |
 | `Rz := Rx - 4`              | `1001101xxx---zzz` | Put `Rx` minus `4` in `Rz`.    |
-| `Rz := Rx + Ry + FC`        | `1001110xxx---zzz` | Put `Rx` plus `Ry` in `Rz`.    |
-| `Rz := Rx - Ry - FC`        | `1001111xxx---zzz` | Put `Rx` minus `Ry` in `Rz`.   |
+| `Rz := Rx + Ry + FC`        | `1001110xxxyyyzzz` | Put `Rx` plus `Ry` in `Rz`.    |
+| `Rz := Rx - Ry - FC`        | `1001111xxxyyyzzz` | Put `Rx` minus `Ry` in `Rz`.   |
 
 **Boolean Operations**
 
