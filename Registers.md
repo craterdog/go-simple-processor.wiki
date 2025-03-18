@@ -12,10 +12,10 @@ that are used by the handler and a set of system registers that maintain the
 state of the processor.
 
 #### System State
- * `ST` {status register containing the system flags and user flags}
- * `DA` {address register containing the first address of data memory}
- * `IR` {instruction register containing the instruction being executed}
  * `PC` {program counter containing the address of the next instruction}
+ * `IR` {instruction register containing the instruction being executed}
+ * `DA` {address register containing the first address of data memory}
+ * `ST` {status register containing the system flags and user flags}
 
 #### General Purpose
  * `Rn` {general purpose registers: `R1` - `R4`}
@@ -25,16 +25,16 @@ The status register `ST` contains a set of user settable boolean flags and a
 set of flags that represent the current system status.
 
 #### User Settable
- * `Fn` {general purpose user flags: `F1` - `F7` which are settable}
- * `FC` {carry flag which is settable}
+ * `Fn` {`ST[0:6]` general purpose user flags: `F1` - `F7` which are settable}
+ * `FC` {`ST[7]` carry flag which is settable}
 
 #### System Status
- * `FV` {overflow flag}
- * `FN` {negative result flag}
- * `FZ` {zero result flag}
- * `FB` {boot mode flag}
- * `FD` {data mode flag}
- * `FI` {I/O error flag}
- * `FA` {address error flag}
- * `FP` {permission error flag}
+ * `FV` {`ST[8]` overflow flag}
+ * `FN` {`ST[9]` negative result flag}
+ * `FZ` {`ST[A]` zero result flag}
+ * `FB` {`ST[B]` boot mode flag}
+ * `FD` {`ST[C]` data mode flag}
+ * `FI` {`ST[D]` I/O error flag}
+ * `FA` {`ST[E]` address error flag}
+ * `FP` {`ST[F]` permission error flag}
 
