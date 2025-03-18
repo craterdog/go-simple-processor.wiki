@@ -69,7 +69,7 @@ occurred.
 ### Instruction Set
 The instruction set for this processor is made up of four types of instructions.
 
-![Instruction Format](https://raw.githubusercontent.com/wiki/craterdog/go-simple-processor/docs/images/Instructions%20Format.jpg)
+![Instruction Format](https://raw.githubusercontent.com/wiki/craterdog/go-simple-processor/docs/images/Instruction%20Format.jpg)
 
 #### Unconditional Jump Instructions
 Jump instructions add a positive or negative offset to the current value in the
