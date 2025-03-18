@@ -8,9 +8,8 @@ that determine part of the semantics of the specific instruction.
 
 ### Instruction Set
 The instruction set for this processor consists of the 45 types of instructions
-listed below.  Out of the 65536 total possible instructions only 539 of them are
-redundant—less than 1%.  So it is a very compact instruction set that is easy to
-decode by the controller.
+listed below.  It is a very compact instruction set that is easy to decode by
+the controller.
 
 Many of the instruction types specify registers (i.e. `Rx`, `Ry` and `Rz`) to be
 used during the execution of the instruction.  Except during the boot process
