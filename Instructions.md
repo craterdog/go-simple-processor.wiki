@@ -7,12 +7,10 @@ that determine part of the semantics of the specific instruction.
 ![Instruction Format](https://raw.githubusercontent.com/wiki/craterdog/go-simple-processor/docs/images/Instruction%20Format.jpg)
 
 ### Instruction Set
-The instruction set for this processor consists of 43 instructions and one
-pseudo instruction (`SKIP`) which is equivalent to the `JUMP BY 1` instruction
-(the traditional "NOP" instruction).
+The instruction set for this processor consists of 45 instructions.
 
 Many of the instructions specify registers (i.e. `Rx`, `Ry` and `Rz`) to be used
-during the execution of the instruction.  Except during the boot process (where
+during the execution of the instruction.  Except during the boot process (when
 the `FB` status flag is true) the `Rz` register cannot be any of the system
 registers to ensure the integrity of the processor.  The `Rx` and `Ry` registers
 may be any of the eight registers.
