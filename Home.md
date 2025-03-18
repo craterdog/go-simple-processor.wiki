@@ -27,11 +27,11 @@ The architecture diagram shows an example of the state of the processor while
 processing a request.
 
 #### Controller
-The controller interprets each instruction and delegates the associated tasks
-to the other parts of the processor as needed.
+The controller fetches the next instruction to be executed, interprets it and
+delegates specific tasks to the other parts of the processor as needed.
 
 #### Registers
-The current state of the processor is maintained in eight registers:
+The current state of the processor is captured in eight registers:
  * `R1` - `R4` are general purpose registers for storing the addresses and
    values used during the handling of a request.
  * `PC` - `ST` are system registers and are not generally accessible by the
@@ -43,58 +43,63 @@ unit (ALU):
  * Unary Operations
  * Binary Operations
  * Boolean Operations
- * Logical Operations
+ * Bitwise Logical Operations
 
 #### Memory
 The processor memory is made up of 64K of addressable words {`0x0000` -
 `0xFFFF`} where one word is 16 bits.
 
-The first address `0x0000` in memory is mapped to the external I/O buffer.  It
-is used to input the handler code, the request input, and return the generated
-result output.  This address can be read from or written to depending on the
-current state of the system status flags in the `ST` register.
-
-Addresses `0x0001 - 0x0007` contain the read-only bootstrap code.  Notice that
-the actual bootstrap code is only seven instructions long because the design of
+Addresses `0x0000 - 0x0007` contain the read-only bootstrap code.  Notice that
+the actual bootstrap code is only eight instructions long because the design of
 the processor is so simple.  The remaining addresses are random access memory
 (RAM).
 
+The last address in RAM `0xFFFF` is mapped to an external I/O buffer.  It is
+used to input the handler code, the request data, and output the generated
+result data.  This address can be read from or written to depending on the
+current state of the system status flags in the `ST` register.
+
 The process flow diagram above includes a check for an instruction fault.  When
 this occurs a memory dump of the entire processor state is generated.  Since the
-I/O mapped address and the read-only bootstrap code are meaningless they are
-replaced in the memory dump by the values in the eight registers as follows:
- * `0x0000` - `0x0007` contain the values currently stored in `R1` - `ST`
- * `0x0008` - `0xFFFF` contain the current contents of the entire RAM.
-
-Therefore the resulting 64K word dump may be used to completely reproduce the
-state of the processor when the instruction fault occurred.
+read-only bootstrap code is invariant it is replaced in the memory dump by the
+current values in the eight registers.  The resulting 64K word dump may be used
+to completely reproduce the state of the processor when the execution fault
+occurred.
 
 ### Instruction Set
 The instruction set for this processor is made up of four types of instructions.
 
-#### Processor Control Instructions
-A processor control instruction determines where the next instruction to be
-executed is located in memory.
+![Instruction Format](https://raw.githubusercontent.com/wiki/craterdog/go-simple-processor/docs/images/Instructions%20Format.jpg)
 
-#### Status Flag Instructions
-The status flag instructions allow a request handler to modify the state of the
-user status flags: `F1` - `F7` and the carry flag `FC` which is used for both
-arithmetic operations and bit shifting operations.
+#### Unconditional Jump Instructions
+Jump instructions add a positive or negative offset to the current value in the
+program counter `PC`.  An offset of zero is considered a `NOP` instruction
+which simply leaves the program counter pointing to the next instruction in
+memory.
 
-The current value of any user or system status flag may be used to determine
-whether or not the next instruction in memory will be executed—or if the
-location of the next instruction is some positive or negative offset from the
-current instruction in memory.
+#### Qualified Branch Instructions
+Conditional branch instructions use the value of a status flag to determine
+whether or not to add a positive or negative offset to the current value in the
+program counter `PC`.
+
+Alternatively, the *user* status flags may be set or cleared and an optional
+offset specified that is unconditionally added to the program counter.  The
+*system* status flags can only be modified indirectly as the result other
+instructions.
 
 #### Arithmetic/Logic Instructions
 The arithmetic and logic instructions utilize the ALU to perform operations that
 may involve the values in registers and stores the result of each operation in a
-register.
+register.  The instructions are split into four types of operations:
+ * Unary Operations
+ * Binary Operations
+ * Boolean Operations
+ * Bitwise Logic Operations
 
 #### Memory Access Instructions
-The memory access instructions are used to read data from, and write data to,
-specific memory locations.  They are also used to read in a web request and
-write out the generated response.
+The memory instructions are used to read data from, and write data to, specific
+memory locations.  They are also used to read in a web request and write out the
+generated response.
 
 ### Getting Started
 To include the Go packages for this module use the following import statement:

@@ -11,35 +11,52 @@ The instruction set for this processor consists of 43 instructions and one
 pseudo instruction (`SKIP`) which is equivalent to the `JUMP BY 1` instruction
 (the traditional "NOP" instruction).
 
-Except during the boot process (i.e. `FB` is true) the `Rz` register cannot be
-any of the system registers to ensure the integrity of the processor.  The `Rx`
-and `Ry` registers may be any of the eight registers.  Similarly, only the user
-status flags may be set or cleared, again to ensure the integrity of the
-processor.
+Many of the instructions specify registers (i.e. `Rx`, `Ry` and `Rz`) to be used
+during the execution of the instruction.  Except during the boot process (where
+the `FB` status flag is true) the `Rz` register cannot be any of the system
+registers to ensure the integrity of the processor.  The `Rx` and `Ry` registers
+may be any of the eight registers.
 
-#### Control Instructions
-The control instructions set the program counter `PC` to a new location in
+Similarly, only the user status flags may be explicitly set or cleared—again to
+ensure the integrity of the processor.
+
+#### Unconditional Jump Instructions
+Jump instructions add a positive or negative offset to the current value in the
+program counter `PC`.  An offset of zero is considered a `SKIP` instruction
+which simply leaves the program counter pointing to the next instruction in
 memory.
 
 | Mnemonic                    | Instruction        | Description
 |-----------------------------|--------------------|--------------------------------|
-| `SKIP`                      | `0000000000000000` | Do nothing.                    |
-| `JUMP BY offset`            | `00oooooooooooooo` | Jump by `[-8192..8191]`.       |
+| `SKIP`                      | `0000000000000000` | Do nothing (i.e. a `NOP`).     |
+| `JUMP BY offset`            | `00oooooooooooooo` | Always jump by the offset.     |
 
-#### Status Instructions
-The status instructions are associated with a status flag.  They may cause the
-program counter to be modified by an offset if a specified status flag is true.
-The user status flags may be set or cleared.  The system status flags can only
-be modified indirectly as the result of another instruction.
+The possible range of the offset is `[-8192..8191]` which includes zero for the
+`SKIP` instruction.
+
+#### Qualified Branch Instructions
+Conditional branch instructions use the value of a status flag to determine
+whether or not to add a positive or negative offset to the current value in the
+program counter `PC`.
+
+Alternatively, the *user* status flags may be set or cleared and an optional
+offset specified that is unconditionally added to the program counter.  The
+*system* status flags can only be modified indirectly as the result other
+instructions.
 
 | Mnemonic                    | Instruction        | Description
 |-----------------------------|--------------------|--------------------------------|
-| `BRANCH ON Fn BY offset`    | `010nnnnooooooooo` | If `Fn` jump by `[-256..255]`. |
-| `CLEAR Fn`                  | `0110nnn---------` | Set flag `F[1..7C]` to false.  |
-| `SET Fn`                    | `0111nnn---------` | Set flag `F[1..7C]` to true.   |
+| `CLEAR Fn`                  | `0100nnn000000000` | Clear flag `F[1..7C]`.         |
+| `SET Fn`                    | `0101nnn000000000` | Set flag `F[1..7C]`.           |
+| `CLEAR Fn BRANCH BY offset` | `0100nnnooooooooo` | Clear flag and branch.         |
+| `SET Fn BRANCH BY offset`   | `0101nnnooooooooo` | Set flag and branch.           |
+| `ON Fn BRANCH BY offset`    | `011nnnnooooooooo` | If flag is set then branch.    |
 
-#### ALU Instructions
-The arithmetic/logic unit instructions are split into four types of operations.
+The possible range of the offset is `[-256..255]`.  An offset of zero leaves the
+program counter pointing to the next instruction in memory.
+
+#### Arithmetic/Logic Instructions
+The arithmetic/logic unit (ALU) instructions are split into four types of operations.
 
 **Unary Operations**
 
@@ -92,9 +109,9 @@ stored in a register.
 | `Rz := Rx >= Ry`            | `1010110xxxyyyzzz` | `Rx` is not less than `Ry`.    |
 | `Rz := TRUE`                | `1010111------zzz` | Put `0xFFFF` in `Rz`.          |
 
-**Logic Operations**
+**Bitwise Logic Operations**
 
-Each logic operation tells the ALU which bit-wise function to perform on the
+Each bitwise logic operation tells the ALU which function to perform on the
 data values stored in two registers.  The result of the function is stored in
 a third register.
 
@@ -109,7 +126,7 @@ a third register.
 | `Rz := Rx XOR Ry`           | `1011110xxxyyyzzz` | Perform a bit-wise XOR.        |
 | `Rz := NOT (Rx XOR Ry)`     | `1011111xxxyyyzzz` | Perform a bit-wise NXOR.       |
 
-#### Memory Instructions
+#### Memory Access Instructions
 The memory instructions are used to read data from, and write data to, specific
 memory locations.  They are also used to read in a web request and write out the
 generated response.
@@ -123,3 +140,6 @@ generated response.
 | `Ry -> @(Rx)`               | `1111110xxxyyy---` | Store `Ry` in memory address.  |
 | `RESET`                     | `1111111111111111` | Reset registers and memory.    |
 
+The `Rz <- constant` instruction pulls the value of the constant from the next
+location in memory and increments the program counter `PC` by one.  It is the
+only two word instruction in the instruction set.

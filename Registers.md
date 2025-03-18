@@ -17,7 +17,7 @@ state of the processor.
 
 #### System State
  * `IR` {instruction register containing the instruction being executed}
- * `DA` {address register containing the start of the data memory}
+ * `DA` {address register containing the first address of data memory}
  * `ST` {status register containing nine system flags and seven user flags}
 
 ### Flags
