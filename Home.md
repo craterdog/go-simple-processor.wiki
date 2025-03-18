@@ -91,10 +91,10 @@ instructions.
 The arithmetic and logic instructions utilize the ALU to perform operations that
 may involve the values in registers and stores the result of each operation in a
 register.  The instructions are split into four types of operations:
- * Unary Operations
- * Binary Operations
- * Boolean Operations
- * Bitwise Logic Operations
+ * unary operations
+ * binary operations
+ * boolean operations
+ * bitwise logic operations
 
 #### Memory Access Instructions
 The memory instructions are used to read data from, and write data to, specific
