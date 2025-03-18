@@ -40,10 +40,10 @@ The current state of the processor is captured in eight registers:
 #### ALU
 The controller delegates most mathematical operations to the arithmetic/logic
 unit (ALU):
- * Unary Operations
- * Binary Operations
- * Boolean Operations
- * Bitwise Logical Operations
+ * unary operations
+ * binary operations
+ * boolean operations
+ * bitwise logical operations
 
 #### Memory
 The processor memory is made up of 64K of addressable words {`0x0000` -
