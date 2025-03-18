@@ -7,13 +7,16 @@ that determine part of the semantics of the specific instruction.
 ![Instruction Format](https://raw.githubusercontent.com/wiki/craterdog/go-simple-processor/docs/images/Instruction%20Format.jpg)
 
 ### Instruction Set
-The instruction set for this processor consists of 45 instructions.
+The instruction set for this processor consists of the 45 types of instructions
+listed below.  Out of the 65536 total possible instructions only 140 of them are
+undefined.  So it is a very compact instruction set that is easy to decode by
+the controller.
 
-Many of the instructions specify registers (i.e. `Rx`, `Ry` and `Rz`) to be used
-during the execution of the instruction.  Except during the boot process (when
-the `FB` status flag is true) the `Rz` register cannot be any of the system
-registers to ensure the integrity of the processor.  The `Rx` and `Ry` registers
-may be any of the eight registers.
+Many of the instruction types specify registers (i.e. `Rx`, `Ry` and `Rz`) to be
+used during the execution of the instruction.  Except during the boot process
+(when the `FB` status flag is true) the `Rz` register cannot be any of the
+system registers to ensure the integrity of the processor.  The `Rx` and `Ry`
+registers may be any of the eight registers.
 
 Similarly, only the user status flags may be explicitly set or cleared—again to
 ensure the integrity of the processor.
