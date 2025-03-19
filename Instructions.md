@@ -119,17 +119,18 @@ a third register.
 |-----------------------------|--------------------|--------------------------------|
 | `Rz := Rx AND Ry`           | `1011000xxxyyyzzz` | Perform a bit-wise AND.        |
 | `Rz := NOT (Rx AND Ry)`     | `1011001xxxyyyzzz` | Perform a bit-wise NAND.       |
-| `Rz := Rx SAN Ry`           | `1011010xxxyyyzzz` | Perform a bit-wise SAN.        |
+| `Rz := Rx SAN Ry`           | `1011010xxxyyyzzz` | Perform a bit-wise SAN\*.      |
 | `Rz := NOT (Rx SAN Ry)`     | `1011011xxxyyyzzz` | Perform a bit-wise NSAN.       |
-| `Rz := Rx IOR Ry`           | `1011100xxxyyyzzz` | Perform a bit-wise IOR.        |
+| `Rz := Rx IOR Ry`           | `1011100xxxyyyzzz` | Perform a bit-wise IOR\*.      |
 | `Rz := NOT (Rx IOR Ry)`     | `1011101xxxyyyzzz` | Perform a bit-wise NIOR.       |
 | `Rz := Rx XOR Ry`           | `1011110xxxyyyzzz` | Perform a bit-wise XOR.        |
 | `Rz := NOT (Rx XOR Ry)`     | `1011111xxxyyyzzz` | Perform a bit-wise NXOR.       |
 
-Note, the `IOR` function is the same as the typical `OR` function but named
-as such to make it clear that it is an *inclusive or* rather than an
-*exclusive or* which is named `XOR`.  For clear definitions of each bit-wise
-logic definition refer to the iconography shown
+\* The `SAN` function is the—often missing—fourth logic function (formally named
+*material nonimplication*) and the `IOR` function is the same as the typical `OR`
+function but named as such to make it clear that it is an *inclusive or* rather
+than an *exclusive or* which is named `XOR`.  For clear definitions of each
+bit-wise logic definition refer to the iconography shown
 [here](https://raw.githubusercontent.com/wiki/craterdog/go-simple-processor/docs/images/Iconography.jpg).
 
 #### Memory Access Instructions
