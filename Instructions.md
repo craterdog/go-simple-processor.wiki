@@ -141,11 +141,11 @@ generated response.
 |-----------------------------|--------------------|--------------------------------|
 | `Rz <- INPUT`               | `1100001------zzz` | Read `Rz` from input.          |
 | `Ry -> OUTPUT`              | `1101010---yyy---` | Write `Ry` to output.          |
-| `Rz <- constant`            | `1110001------zzz` | Load `Rz` with constant.       |
+| `Rz <- constant`            | `1110001------zzz` | Load `Rz` with a constant\*.   |
 | `Rz <- @(Rx)`               | `1110101xxx---zzz` | Load `Rz` from memory address. |
 | `Ry -> @(Rx)`               | `1111110xxxyyy---` | Store `Ry` in memory address.  |
 | `RESET`                     | `1111111111111111` | Reset registers and memory.    |
 
-The `Rz <- constant` instruction pulls the value of the constant from the next
+\* The `Rz <- constant` instruction pulls the value of the constant from the next
 location in memory and increments the program counter `PC` by one.  It is the
 only two word instruction in the instruction set.
