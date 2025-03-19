@@ -10,9 +10,9 @@ generates a result that is also stored in a register.
 ### Arithmetic/Logic Unit
 The ALU takes two 16 bit data values `A` and `B` and performs an operation on
 them determined by some control bits decoded from the instruction and results in
-another 16 bit data value `C`.  The `FC`, `FV`, `FN` and `FZ` status flags are
-set depending on the value of the output.  The ALU is split up into four
-subcomponents each that specializes in a specific type of operation.
+another 16 bit data value `C`.  The `FC` and `FV` status flags are set depending
+on the value of the output.  The ALU is split up into four subcomponents each
+that specializes in a specific type of operation.
 
 #### Logic Unit
 The logic unit implements bit-wise logical operations on the `A` and `B` data
