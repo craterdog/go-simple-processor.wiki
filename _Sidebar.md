@@ -1,4 +1,5 @@
  * [Architecture](Home)
+ * [Processor](Processor)
  * [Controller](Controller)
  * [Registers](Registers)
  * [ALU](ALU)

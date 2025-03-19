@@ -3,7 +3,7 @@
 ## Go Simple Processor Simulator
 
 ### Overview
-This project defines the design and instruction set for a simple 16 bit parallel
+This project defines the design and instruction set for a simple 16 bit message
 processor whose purpose is to handle the processing of one request from an
 external source and resulting in one response back to the external source.
 
