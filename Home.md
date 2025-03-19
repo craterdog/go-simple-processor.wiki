@@ -50,9 +50,9 @@ The processor memory is made up of 64K of addressable words {`0x0000` -
 `0xFFFF`} where one word is 16 bits.
 
 Addresses `0x0000 - 0x0007` contain the read-only bootstrap code.  Notice that
-the actual bootstrap code is only eight instructions long because the design of
-the processor is so simple.  The remaining addresses are random access memory
-(RAM).
+the actual bootstrap code is only seven instructions (eight words) long because
+the design of the processor is so simple.  The remaining addresses are random
+access memory (RAM).
 
 The last address in RAM `0xFFFF` is mapped to an external I/O buffer.  It is
 used to input the handler code, the request data, and output the generated
