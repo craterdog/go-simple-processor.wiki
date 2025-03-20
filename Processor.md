@@ -34,5 +34,5 @@ instruction.
 The main memory allows the value at a specific memory address to be read or
 updated.  There are 64K words maintained by the main memory.  Only the random
 access memory (RAM) values in the address range `0x0008` to `0xFFFF` may be
-updated.  Addresses in the range `0x0000` to `0x0007` contain the boot
+written to.  Addresses in the range `0x0000` to `0x0007` contain the boot
 instructions in read-only memory (ROM).
