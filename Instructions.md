@@ -129,8 +129,10 @@ a third register.
 \* The `SAN` function is the—often missing—fourth logic function (formally named
 *material nonimplication*) and the `IOR` function is the same as the typical `OR`
 function but named as such to make it clear that it is an *inclusive or* rather
-than an *exclusive or* which is named `XOR`.  For clear definitions of each
-bit-wise logic definition refer to the iconography shown
+than an *exclusive or* which is named `XOR`.
+
+For a full definition of each bit-wise logic function refer to the iconography
+reference shown
 [here](https://raw.githubusercontent.com/wiki/craterdog/go-simple-processor/docs/images/Iconography.jpg).
 
 #### Memory Access Instructions

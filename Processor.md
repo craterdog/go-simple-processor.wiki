@@ -26,9 +26,7 @@ representing information about the result.
 #### Registers
 The registers consist of a program counter `PC` which is incremented each time
 it is read, and seven additional registers that maintain the current state of
-the processor.  For any given instruction, two output registers `X` and `Y` can
-be selected and one input register `Z` can be loaded with the result of an
-instruction.
+the processor.
 
 #### Memory
 The main memory allows the value at a specific memory address to be read or

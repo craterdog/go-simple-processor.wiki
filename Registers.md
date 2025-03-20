@@ -7,9 +7,9 @@ executed.  The contents of each register is updated during the execution.
 ![Registers Design](https://raw.githubusercontent.com/wiki/craterdog/go-simple-processor/docs/images/Registers%20Design.jpg)
 
 ### Registers
-The registers are divided into two groups, a set of general purpose registers
-that are used by the handler and a set of system registers that maintain the
-state of the processor.
+The registers are divided into two groups, a set of system registers that
+maintain the state of the processor, and a set of general purpose registers
+that are used by the request handler during processing.
 
 #### System State
  * `PC` {program counter containing the address of the next instruction}

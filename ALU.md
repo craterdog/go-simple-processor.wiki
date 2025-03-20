@@ -10,9 +10,9 @@ generates a result that is also stored in a register.
 ### Arithmetic/Logic Unit
 The ALU takes two 16 bit data values `A` and `B` and performs an operation on
 them determined by some control bits decoded from the instruction and results in
-another 16 bit data value `C`.  The `FC` and `FV` status flags are set depending
-on the value of the output.  The ALU is split up into four subcomponents each
-that specializes in a specific type of operation.
+another 16 bit data value `C`.  The carry flag `FC` and overflow flag `FV` are
+set depending on the value of the output.  The ALU is split up into four
+subcomponents each that specializes in a specific type of operation.
 
 #### Logic Unit
 The logic unit implements bit-wise logical operations on the `A` and `B` data
@@ -27,6 +27,10 @@ values:
  * `NOT (A XOR B)`
 
 ![Logic Unit Design](https://raw.githubusercontent.com/wiki/craterdog/go-simple-processor/docs/images/Logic%20Unit%20Design.jpg)
+
+For a full definition of each bit-wise logic function refer to the iconography
+reference shown
+[here](https://raw.githubusercontent.com/wiki/craterdog/go-simple-processor/docs/images/Iconography.jpg).
 
 #### Boolean Unit
 The boolean unit implements logical operations that return a boolean value result:
