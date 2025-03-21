@@ -103,7 +103,7 @@
 									"top": 120.25,
 									"width": 57.08447265625,
 									"height": 32.5,
-									"text": " Boot  Flag Set?",
+									"text": " Handler  Flag Set?",
 									"wordWrap": true
 								}
 							],
@@ -993,9 +993,9 @@
 							"font": "Arial;13;0",
 							"left": 392,
 							"top": 184,
-							"width": 129,
+							"width": 145,
 							"height": 38,
-							"text": "The boot flag has now been cleared."
+							"text": "The handler flag has now been cleared."
 						},
 						{
 							"_type": "UMLNoteLinkView",
@@ -1011,7 +1011,7 @@
 								"$ref": "AAAAAAGUirjIUo7aPO0="
 							},
 							"lineStyle": 1,
-							"points": "462:183;476:136"
+							"points": "467:183;476:136"
 						},
 						{
 							"_type": "UMLNoteView",
@@ -1025,7 +1025,7 @@
 							"top": 48,
 							"width": 129,
 							"height": 38,
-							"text": "The input flag has now been set."
+							"text": "The request flag has now been set."
 						},
 						{
 							"_type": "UMLNoteLinkView",
@@ -1053,9 +1053,9 @@
 							"font": "Arial;13;0",
 							"left": 648,
 							"top": 208,
-							"width": 129,
+							"width": 145,
 							"height": 38,
-							"text": "The input flag has now been cleared."
+							"text": "The request flag has now been cleared."
 						},
 						{
 							"_type": "UMLNoteLinkView",
@@ -1071,7 +1071,7 @@
 								"$ref": "AAAAAAGVPzObLH3dw7c="
 							},
 							"lineStyle": 1,
-							"points": "777:219;848:212"
+							"points": "793:218;848:212"
 						},
 						{
 							"_type": "FCDecisionView",
@@ -1362,66 +1362,6 @@
 							"nameLabel": {
 								"$ref": "AAAAAAGVm16MlgQLXps="
 							}
-						},
-						{
-							"_type": "UMLNoteView",
-							"_id": "AAAAAAGVm+7UjAJB83Y=",
-							"_parent": {
-								"$ref": "AAAAAAGUinK72o1CBGs="
-							},
-							"fillColor": "#ffd8d8",
-							"font": "Arial;13;0",
-							"left": 648,
-							"top": 336,
-							"width": 129,
-							"height": 38,
-							"text": "The output flag has now been set."
-						},
-						{
-							"_type": "UMLNoteView",
-							"_id": "AAAAAAGVm++NUAJInmA=",
-							"_parent": {
-								"$ref": "AAAAAAGUinK72o1CBGs="
-							},
-							"fillColor": "#ffd8d8",
-							"font": "Arial;13;0",
-							"left": 208,
-							"top": 184,
-							"width": 137,
-							"height": 38,
-							"text": "The output flag has now been cleared."
-						},
-						{
-							"_type": "UMLNoteLinkView",
-							"_id": "AAAAAAGVm/INCAJbxW4=",
-							"_parent": {
-								"$ref": "AAAAAAGUinK72o1CBGs="
-							},
-							"font": "Arial;13;0",
-							"head": {
-								"$ref": "AAAAAAGUioA8444yy2k="
-							},
-							"tail": {
-								"$ref": "AAAAAAGVm+7UjAJB83Y="
-							},
-							"lineStyle": 1,
-							"points": "718:335;732:287"
-						},
-						{
-							"_type": "UMLNoteLinkView",
-							"_id": "AAAAAAGVm/IlxAJe72g=",
-							"_parent": {
-								"$ref": "AAAAAAGUinK72o1CBGs="
-							},
-							"font": "Arial;13;0",
-							"head": {
-								"$ref": "AAAAAAGUioQNGo54G+c="
-							},
-							"tail": {
-								"$ref": "AAAAAAGVm++NUAJInmA="
-							},
-							"lineStyle": 1,
-							"points": "207:209;128:216"
 						}
 					]
 				},
@@ -1454,7 +1394,7 @@
 					"_parent": {
 						"$ref": "AAAAAAGUinK72o1Bjzc="
 					},
-					"name": " Boot  Flag Set?",
+					"name": " Handler  Flag Set?",
 					"ownedElements": [
 						{
 							"_type": "FCFlow",
@@ -2003,7 +1943,7 @@
 											"left": 653,
 											"top": 39,
 											"width": 119,
-											"height": 13,
+											"height": 26,
 											"text": "Booting the Handler",
 											"wordWrap": true
 										},
@@ -2042,7 +1982,7 @@
 									"left": 648,
 									"top": 32,
 									"width": 129,
-									"height": 25,
+									"height": 38,
 									"stereotypeLabel": {
 										"$ref": "AAAAAAGVmwTmEFJYMMY="
 									},
@@ -2102,7 +2042,7 @@
 									"fillColor": "#d8f2ff",
 									"font": "Arial;13;0",
 									"left": 648,
-									"top": 57,
+									"top": 70,
 									"width": 129
 								}
 							],
@@ -2881,7 +2821,7 @@
 							"top": 88,
 							"width": 97,
 							"height": 41,
-							"text": "The boot flag is set."
+							"text": "The handler flag is set."
 						},
 						{
 							"_type": "UMLNoteLinkView",
@@ -2911,7 +2851,7 @@
 							"top": 160,
 							"width": 97,
 							"height": 41,
-							"text": "The input flag is set."
+							"text": "The request flag is set."
 						},
 						{
 							"_type": "UMLNoteLinkView",
@@ -2940,8 +2880,8 @@
 							"left": 336,
 							"top": 160,
 							"width": 96,
-							"height": 41,
-							"text": "The output flag is set."
+							"height": 51,
+							"text": "The error flag may be set."
 						},
 						{
 							"_type": "UMLNoteLinkView",
@@ -2957,7 +2897,7 @@
 								"$ref": "AAAAAAGVm/hGdQJ/nHk="
 							},
 							"lineStyle": 1,
-							"points": "335:197;282:215"
+							"points": "335:200;288:215"
 						},
 						{
 							"_type": "UMLNoteView",
