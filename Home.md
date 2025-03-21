@@ -35,7 +35,7 @@ The current state of the processor is captured in eight registers:
  * `R1` - `R4` are general purpose registers for storing the addresses and
    values used during the handling of a request.
  * `PC` - `ST` are system registers and are not generally accessible by the
-   handler code.
+   handler instructions.
 
 #### ALU
 The controller delegates most mathematical operations to the arithmetic/logic
@@ -49,22 +49,22 @@ unit (ALU):
 The processor memory is made up of 64K of addressable words {`0x0000` -
 `0xFFFF`} where one word is 16 bits.
 
-Addresses `0x0000 - 0x0007` contain the read-only bootstrap code.  Notice that
-the actual bootstrap code is only seven instructions (eight words) long because
+Addresses `0x0000 - 0x0007` contain the read-only bootstrap instructions.
+Notice that the actual bootstrap instructions are only eight words long because
 the design of the processor is so simple.  The remaining addresses are random
 access memory (RAM).
 
 The last address in RAM `0xFFFF` is mapped to an external I/O buffer.  It is
-used to input the handler code, the request data, and output the generated
-result data.  This address can be read from or written to depending on the
-current state of the system status flags in the `ST` register.
+used to input the handler instructions, the request data, and output the
+generated result data.  This address can be read from or written to depending on
+the current state of the system status flags in the `ST` register.
 
 The process flow diagram above includes a check for an instruction fault.  When
 this occurs a memory dump of the entire processor state is generated.  Since the
-read-only bootstrap code is invariant it is replaced in the memory dump by the
-current values in the eight registers.  The resulting 64K word dump may be used
-to completely reproduce the state of the processor when the execution fault
-occurred.
+read-only bootstrap instructions are invariant they are replaced in the memory
+dump by the current values in the eight registers.  The resulting 64K word dump
+may be used to completely reproduce the state of the processor when the
+execution fault occurred.
 
 ### Instruction Set
 The instruction set for this processor is made up of four types of instructions.
