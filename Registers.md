@@ -7,7 +7,7 @@ executed.  The contents of each register is updated during the execution.
 ![Registers Design](https://raw.githubusercontent.com/wiki/craterdog/go-simple-processor/docs/images/Registers%20Design.jpg)
 
 ### Interface
-The interface with the registers component is made up of control signals, data
+The interface to the registers component is made up of control signals, data
 values and status flags.
 
 #### Control

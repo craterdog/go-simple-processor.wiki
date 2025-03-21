@@ -8,7 +8,7 @@ generates a result that is also stored in a register.
 ![ALU Design](https://raw.githubusercontent.com/wiki/craterdog/go-simple-processor/docs/images/ALU%20Design.jpg)
 
 ### Interface
-The interface with the ALU is made up of control signals, data values and status
+The interface to the ALU is made up of control signals, data values and status
 flags.
 
 #### Control
