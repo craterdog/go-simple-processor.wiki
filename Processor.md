@@ -14,9 +14,30 @@ while notDone {
 }
 ```
 
+### Interface
+
+#### Reset
+The reset signal tells the processor to reset its state so that it is ready to
+handle a new request.  This means that the registers and memory (RAM) are set
+to zero and the I/O buffer is cleared.  In general, this signal is only sent
+when a processor is locked in an infinite loop.  Otherwise, each processor will
+reset itself once it has completed the handling of a request and returned the
+response.
+
+#### I/O Bus
+There is an I/O bus that connects a data buffer associated with the request to
+be handled.  It interacts directly with the memory mapped I/O register at
+address `0xFFFF` in RAM.  The memory mapped I/O architecture makes the processor
+design independent of any protocols used by the I/O bus.
+
+### Subcomponents
+The processor design consists of four subcomponents with simple interfaces
+connecting them.  All dependencies involve the controller which coordinates all
+interactions between the subcomponents.
+
 #### Controller
 The controller decodes each instruction and delegates different parts of the
-instruction to different subcomponents.
+instruction to the other subcomponents.
 
 #### ALU
 The arithmetic/logic unit (ALU) takes two inputs `A` and `B` and executes a

@@ -1,7 +1,7 @@
  * [Architecture](Home)
  * [Processor](Processor)
  * [Controller](Controller)
- * [Registers](Registers)
  * [ALU](ALU)
+ * [Registers](Registers)
  * [Memory](Memory)
  * [Instructions](Instructions)
