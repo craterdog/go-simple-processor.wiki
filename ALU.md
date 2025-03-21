@@ -7,12 +7,30 @@ generates a result that is also stored in a register.
 
 ![ALU Design](https://raw.githubusercontent.com/wiki/craterdog/go-simple-processor/docs/images/ALU%20Design.jpg)
 
-### Arithmetic/Logic Unit
-The ALU takes two 16 bit data values `A` and `B` and performs an operation on
-them determined by some control bits decoded from the instruction and results in
-another 16 bit data value `C`.  The carry flag `FC` and overflow flag `FV` are
-set depending on the value of the output.  The ALU is split up into four
-subcomponents each that specializes in a specific type of operation.
+### Interface
+The interface with the ALU is made up of control signals, data values and status
+flags.
+
+#### Control
+A five bit `function` control signal is used to tell the ALU which function to
+perform.  There are a total of 32 functions possible that are split across four
+subcomponents.  The first two bits of the `function` signal determine the
+subcomponent, and the subsequent three bits determine the actual function within
+the subcomponent.
+
+#### Data
+The ALU takes two 16 bit data values `A` and `B` on which the function is
+performed.  The result of the function is then stored in another 16 bit data
+value `C`.  Note that not all functions use the `A` and `B` data values.
+
+#### Flags
+The carry in flag `FC` from the previous result is passed into the ALU and the
+resulting carry out flag `FC` and overflow flag `FV` are set based on the result
+of the function.
+
+### Subcomponents
+The ALU is split up into four subcomponents that each specialize in a specific
+class of function.
 
 #### Logic Unit
 The logic unit implements bit-wise logical operations on the `A` and `B` data

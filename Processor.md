@@ -15,8 +15,10 @@ while notDone {
 ```
 
 ### Interface
+The processor is self contained so the interface to the processor is very simple
+and consists of only two interactions.
 
-#### Reset
+#### Control
 The reset signal tells the processor to reset its state so that it is ready to
 handle a new request.  This means that the registers and memory (RAM) are set
 to zero and the I/O buffer is cleared.  In general, this signal is only sent
@@ -24,11 +26,11 @@ when a processor is locked in an infinite loop.  Otherwise, each processor will
 reset itself once it has completed the handling of a request and returned the
 response.
 
-#### I/O Bus
-There is an I/O bus that connects a data buffer associated with the request to
-be handled.  It interacts directly with the memory mapped I/O register at
-address `0xFFFF` in RAM.  The memory mapped I/O architecture makes the processor
-design independent of any protocols used by the I/O bus.
+#### Data
+There is an I/O bus that connects the processor to a data buffer associated with
+the request to be handled.  It interacts directly with the memory mapped I/O
+register at address `0xFFFF` in RAM.  The memory mapped I/O architecture makes
+the processor design independent of any protocols used by the I/O bus.
 
 ### Subcomponents
 The processor design consists of four subcomponents with simple interfaces
