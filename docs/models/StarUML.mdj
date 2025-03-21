@@ -2818,7 +2818,7 @@
 							"fillColor": "#ffd8d8",
 							"font": "Arial;13;0",
 							"left": 504,
-							"top": 88,
+							"top": 80,
 							"width": 97,
 							"height": 41,
 							"text": "The handler flag is set."
@@ -2837,7 +2837,7 @@
 								"$ref": "AAAAAAGVm/VelAJkLOE="
 							},
 							"lineStyle": 1,
-							"points": "601:91;653:72"
+							"points": "601:85;647:71"
 						},
 						{
 							"_type": "UMLNoteView",
@@ -2848,7 +2848,7 @@
 							"fillColor": "#ffd8d8",
 							"font": "Arial;13;0",
 							"left": 504,
-							"top": 160,
+							"top": 152,
 							"width": 97,
 							"height": 41,
 							"text": "The request flag is set."
@@ -2867,7 +2867,7 @@
 								"$ref": "AAAAAAGVm/coUgJyRuo="
 							},
 							"lineStyle": 1,
-							"points": "601:197;654:215"
+							"points": "601:191;661:215"
 						},
 						{
 							"_type": "UMLNoteView",
@@ -2878,10 +2878,10 @@
 							"fillColor": "#ffd8d8",
 							"font": "Arial;13;0",
 							"left": 336,
-							"top": 160,
-							"width": 96,
+							"top": 144,
+							"width": 97,
 							"height": 51,
-							"text": "The error flag may be set."
+							"text": "The buffer error flag may be set."
 						},
 						{
 							"_type": "UMLNoteLinkView",
@@ -2897,7 +2897,7 @@
 								"$ref": "AAAAAAGVm/hGdQJ/nHk="
 							},
 							"lineStyle": 1,
-							"points": "335:200;288:215"
+							"points": "335:189;272:215"
 						},
 						{
 							"_type": "UMLNoteView",
@@ -2908,8 +2908,8 @@
 							"fillColor": "#ffd8d8",
 							"font": "Arial;13;0",
 							"left": 336,
-							"top": 88,
-							"width": 96,
+							"top": 80,
+							"width": 97,
 							"height": 41,
 							"text": "No flags are set."
 						},
@@ -2927,7 +2927,7 @@
 								"$ref": "AAAAAAGVm/mTRgKPecY="
 							},
 							"lineStyle": 1,
-							"points": "335:91;283:72"
+							"points": "335:85;289:71"
 						}
 					]
 				}
