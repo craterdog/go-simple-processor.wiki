@@ -25,16 +25,16 @@ The status register `ST` contains a set of user settable boolean flags and a
 set of flags that represent the current system status.
 
 #### User Settable
- * `Fn` {`ST[0:6]` general purpose user flags: `F1` - `F7` which are settable}
- * `FC` {`ST[7]` carry flag which is settable}
+ * `Fn` {`ST[n]` the general purpose user flags `F1` - `F7` which are settable}
+ * `FC` {`ST[8]` the resulting arithmetic/shift carry bit which is also settable}
 
 #### System Status
- * `FV` {`ST[8]` overflow flag}
- * `FN` {`ST[9]` negative result flag}
- * `FZ` {`ST[A]` zero result flag}
- * `FB` {`ST[B]` boot mode flag}
- * `FD` {`ST[C]` data mode flag}
- * `FI` {`ST[D]` I/O error flag}
- * `FA` {`ST[E]` address error flag}
- * `FP` {`ST[F]` permission error flag}
+ * `FV` {`ST[9]` an arithmetic overflow has occurred}
+ * `FN` {`ST[10]` the result is negative}
+ * `FZ` {`ST[11]` the result is zero}
+ * `FH` {`ST[12]` the handler is being loaded into memory}
+ * `FR` {`ST[13]` the request is being loaded into memory}
+ * `FB` {`ST[14]` an I/O buffer error has occurred}
+ * `FA` {`ST[15]` a memory address error has occurred}
+ * `FP` {`ST[16]` a permission error has occurred}
 

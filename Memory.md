@@ -14,15 +14,15 @@ depending on the state of the processor and I/O buffer.
 The I/O buffers are connected to the messaging service for a cloud provider to
 handle inbound service requests.  When a new request is received, the buffer is
 filled with the handler instructions for that type of request and the `handler`
-signal is sent to the controller to set the `FB` flag.  Once the handler
-instructions have been loaded into memory by the boot instructions, the
-`handler` signal is turned off which clears the `FB` flag and the handler
-instructions begin executing.
+flag is set.  Once the handler instructions have been loaded into memory by the
+boot instructions, the `handler` flag is cleared and the handler instructions
+begin executing.
 
-The buffer is then filled with the request data and the `request` signal is sent
-to the controller to set the `FR` flag.  The handler reads in the request data
-until the `request` signal is turned off which clears the `FR` flag.
+The buffer is then filled with the request data and the `request` flag is set.
+The handler reads in the request data until the `request` is cleared by the
+I/O buffer.
 
-The handler then processes the request data and outputs the response to the I/O
-buffer.  Once the handler is done processing it resets the processor which
-signals to the I/O buffer that the response is complete.
+The handler processes the request data and outputs the response to the I/O
+buffer.  If any errors are encountered while using the I/O buffer the `error`
+flag is set.  Once the handler is done processing it resets the processor
+which signals to the I/O buffer that the response is complete.
