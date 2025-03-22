@@ -4,15 +4,23 @@
 
 ### Overview
 This project defines the design and instruction set for a simple 16 bit message
-processor whose purpose is to handle the processing of one request from an
-external source and resulting in one response back to the external source.
+processor whose purpose is to handle the processing of a single request from an
+external source and return a single response back to that external source.
 
-![Processor State Machine](https://raw.githubusercontent.com/wiki/craterdog/go-simple-processor/docs/images/Processor%20State%20Machine.jpg)
+![Cloud Service](https://raw.githubusercontent.com/wiki/craterdog/go-simple-processor/docs/images/Cloud%20Service.jpg)
 
 It is ideal for the latest cloud-based web-service architectures like AWS Lambda
 Functions or Azure Functions that execute a function for each web request that is
 received.  These architectures don't require the overhead of an operating system
 running on a traditional complex microprocessor.
+
+Such a simple processor does not need to worry about handling interrupts and has
+only four states as the following state machine shows.
+
+![Processor State Machine](https://raw.githubusercontent.com/wiki/craterdog/go-simple-processor/docs/images/Processor%20State%20Machine.jpg)
+
+Each state can be represented using a two bit counter that gets incremented with
+each state transition.  A typical process flow is something like the following.
 
 ![Processor Flow](https://raw.githubusercontent.com/wiki/craterdog/go-simple-processor/docs/images/Processor%20Flow.jpg)
 
