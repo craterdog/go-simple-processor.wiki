@@ -554,7 +554,7 @@
 									"left": 794,
 									"top": 258,
 									"width": 109,
-									"height": 26,
+									"height": 13,
 									"text": "Handle the Request",
 									"wordWrap": true
 								}
@@ -3004,7 +3004,7 @@
 											"fillColor": "#fff5d8",
 											"font": "Arial;13;0",
 											"left": 384,
-											"top": -240,
+											"top": -224,
 											"height": 13
 										},
 										{
@@ -3016,7 +3016,7 @@
 											"fillColor": "#fff5d8",
 											"font": "Arial;13;1",
 											"left": 261,
-											"top": 49,
+											"top": 57,
 											"width": 141,
 											"height": 13,
 											"text": "Cloud Service"
@@ -3031,7 +3031,7 @@
 											"fillColor": "#fff5d8",
 											"font": "Arial;13;0",
 											"left": 384,
-											"top": -240,
+											"top": -224,
 											"width": 119.1962890625,
 											"height": 13,
 											"text": "(from Cloud Service)"
@@ -3046,7 +3046,7 @@
 											"fillColor": "#fff5d8",
 											"font": "Arial;13;0",
 											"left": 384,
-											"top": -240,
+											"top": -224,
 											"height": 13,
 											"horizontalAlignment": 1
 										}
@@ -3054,7 +3054,7 @@
 									"fillColor": "#fff5d8",
 									"font": "Arial;13;0",
 									"left": 256,
-									"top": 42,
+									"top": 50,
 									"width": 151,
 									"height": 25,
 									"stereotypeLabel": {
@@ -3083,7 +3083,7 @@
 									"fillColor": "#fff5d8",
 									"font": "Arial;13;0",
 									"left": 192,
-									"top": -120,
+									"top": -112,
 									"width": 10,
 									"height": 10
 								},
@@ -3100,7 +3100,7 @@
 									"fillColor": "#fff5d8",
 									"font": "Arial;13;0",
 									"left": 192,
-									"top": -120,
+									"top": -112,
 									"width": 10,
 									"height": 10
 								},
@@ -3117,7 +3117,7 @@
 									"fillColor": "#fff5d8",
 									"font": "Arial;13;0",
 									"left": 192,
-									"top": -120,
+									"top": -112,
 									"width": 10,
 									"height": 10
 								},
@@ -3134,7 +3134,7 @@
 									"fillColor": "#fff5d8",
 									"font": "Arial;13;0",
 									"left": 192,
-									"top": -120,
+									"top": -112,
 									"width": 10,
 									"height": 10
 								}
@@ -3143,7 +3143,7 @@
 							"font": "Arial;13;0",
 							"containerChangeable": true,
 							"left": 256,
-							"top": 32,
+							"top": 40,
 							"width": 161,
 							"height": 65,
 							"nameCompartment": {
@@ -3194,7 +3194,7 @@
 											"fillColor": "#d8f2ff",
 											"font": "Arial;13;0",
 											"left": 384,
-											"top": -240,
+											"top": -224,
 											"height": 13
 										},
 										{
@@ -3206,7 +3206,7 @@
 											"fillColor": "#d8f2ff",
 											"font": "Arial;13;1",
 											"left": 549,
-											"top": 49,
+											"top": 57,
 											"width": 138.12255859375,
 											"height": 13,
 											"text": "Message Processor"
@@ -3221,7 +3221,7 @@
 											"fillColor": "#d8f2ff",
 											"font": "Arial;13;0",
 											"left": 384,
-											"top": -240,
+											"top": -224,
 											"width": 119.1962890625,
 											"height": 13,
 											"text": "(from Cloud Service)"
@@ -3236,7 +3236,7 @@
 											"fillColor": "#d8f2ff",
 											"font": "Arial;13;0",
 											"left": 384,
-											"top": -240,
+											"top": -224,
 											"height": 13,
 											"horizontalAlignment": 1
 										}
@@ -3244,7 +3244,7 @@
 									"fillColor": "#d8f2ff",
 									"font": "Arial;13;0",
 									"left": 544,
-									"top": 42,
+									"top": 50,
 									"width": 148.12255859375,
 									"height": 25,
 									"stereotypeLabel": {
@@ -3273,7 +3273,7 @@
 									"fillColor": "#d8f2ff",
 									"font": "Arial;13;0",
 									"left": 192,
-									"top": -120,
+									"top": -112,
 									"width": 10,
 									"height": 10
 								},
@@ -3290,7 +3290,7 @@
 									"fillColor": "#d8f2ff",
 									"font": "Arial;13;0",
 									"left": 192,
-									"top": -120,
+									"top": -112,
 									"width": 10,
 									"height": 10
 								},
@@ -3307,7 +3307,7 @@
 									"fillColor": "#d8f2ff",
 									"font": "Arial;13;0",
 									"left": 192,
-									"top": -120,
+									"top": -112,
 									"width": 10,
 									"height": 10
 								},
@@ -3324,7 +3324,7 @@
 									"fillColor": "#d8f2ff",
 									"font": "Arial;13;0",
 									"left": 192,
-									"top": -120,
+									"top": -112,
 									"width": 10,
 									"height": 10
 								}
@@ -3333,7 +3333,7 @@
 							"font": "Arial;13;0",
 							"containerChangeable": true,
 							"left": 544,
-							"top": 32,
+							"top": 40,
 							"width": 158.12255859375,
 							"height": 65,
 							"nameCompartment": {
@@ -3401,7 +3401,7 @@
 									},
 									"font": "Arial;13;0",
 									"left": 450,
-									"top": 64,
+									"top": 72,
 									"width": 61.07080078125,
 									"height": 13,
 									"alpha": 1.5707953267948966,
@@ -3424,7 +3424,7 @@
 									"visible": null,
 									"font": "Arial;13;0",
 									"left": 480,
-									"top": 44,
+									"top": 52,
 									"height": 13,
 									"alpha": 1.5707963267948966,
 									"distance": 30,
@@ -3445,7 +3445,7 @@
 									"visible": false,
 									"font": "Arial;13;0",
 									"left": 480,
-									"top": 89,
+									"top": 97,
 									"height": 13,
 									"alpha": -1.5707963267948966,
 									"distance": 15,
@@ -3466,7 +3466,7 @@
 									"visible": false,
 									"font": "Arial;13;0",
 									"left": 441,
-									"top": 59,
+									"top": 67,
 									"height": 13,
 									"alpha": 0.5235987755982988,
 									"distance": 30,
@@ -3487,7 +3487,7 @@
 									"visible": false,
 									"font": "Arial;13;0",
 									"left": 444,
-									"top": 45,
+									"top": 53,
 									"height": 13,
 									"alpha": 0.7853981633974483,
 									"distance": 40,
@@ -3508,7 +3508,7 @@
 									"visible": false,
 									"font": "Arial;13;0",
 									"left": 437,
-									"top": 86,
+									"top": 94,
 									"height": 13,
 									"alpha": -0.5235987755982988,
 									"distance": 25,
@@ -3529,7 +3529,7 @@
 									"visible": false,
 									"font": "Arial;13;0",
 									"left": 518,
-									"top": 59,
+									"top": 67,
 									"height": 13,
 									"alpha": -0.5235987755982988,
 									"distance": 30,
@@ -3549,7 +3549,7 @@
 									"visible": false,
 									"font": "Arial;13;0",
 									"left": 515,
-									"top": 45,
+									"top": 53,
 									"height": 13,
 									"alpha": -0.7853981633974483,
 									"distance": 40,
@@ -3569,7 +3569,7 @@
 									"visible": false,
 									"font": "Arial;13;0",
 									"left": 522,
-									"top": 86,
+									"top": 94,
 									"height": 13,
 									"alpha": 0.5235987755982988,
 									"distance": 25,
@@ -3589,7 +3589,6 @@
 									"visible": false,
 									"font": "Arial;13;0",
 									"left": 16,
-									"top": -8,
 									"width": 10,
 									"height": 10
 								},
@@ -3605,7 +3604,6 @@
 									"visible": false,
 									"font": "Arial;13;0",
 									"left": 16,
-									"top": -8,
 									"width": 10,
 									"height": 10
 								}
@@ -3617,7 +3615,7 @@
 							"tail": {
 								"$ref": "AAAAAAGVvzfOMWqHRRc="
 							},
-							"points": "416:80;544:80",
+							"points": "416:88;544:88",
 							"showVisibility": true,
 							"nameLabel": {
 								"$ref": "AAAAAAGVvzu9zGrwpN0="
@@ -3675,7 +3673,7 @@
 									},
 									"font": "Arial;13;0",
 									"left": 449,
-									"top": 31,
+									"top": 39,
 									"width": 61.07080078125,
 									"height": 13,
 									"alpha": -1.4711286644028423,
@@ -3698,7 +3696,7 @@
 									"visible": null,
 									"font": "Arial;13;0",
 									"left": 479,
-									"top": 72,
+									"top": 80,
 									"height": 13,
 									"alpha": 1.5707963267948966,
 									"distance": 30,
@@ -3719,7 +3717,7 @@
 									"visible": false,
 									"font": "Arial;13;0",
 									"left": 480,
-									"top": 27,
+									"top": 35,
 									"height": 13,
 									"alpha": -1.5707963267948966,
 									"distance": 15,
@@ -3740,7 +3738,7 @@
 									"visible": false,
 									"font": "Arial;13;0",
 									"left": 518,
-									"top": 56,
+									"top": 64,
 									"height": 13,
 									"alpha": 0.5235987755982988,
 									"distance": 30,
@@ -3761,7 +3759,7 @@
 									"visible": false,
 									"font": "Arial;13;0",
 									"left": 515,
-									"top": 70,
+									"top": 78,
 									"height": 13,
 									"alpha": 0.7853981633974483,
 									"distance": 40,
@@ -3782,7 +3780,7 @@
 									"visible": false,
 									"font": "Arial;13;0",
 									"left": 522,
-									"top": 29,
+									"top": 37,
 									"height": 13,
 									"alpha": -0.5235987755982988,
 									"distance": 25,
@@ -3803,7 +3801,7 @@
 									"visible": false,
 									"font": "Arial;13;0",
 									"left": 441,
-									"top": 56,
+									"top": 64,
 									"height": 13,
 									"alpha": -0.5235987755982988,
 									"distance": 30,
@@ -3823,7 +3821,7 @@
 									"visible": false,
 									"font": "Arial;13;0",
 									"left": 444,
-									"top": 70,
+									"top": 78,
 									"height": 13,
 									"alpha": -0.7853981633974483,
 									"distance": 40,
@@ -3843,7 +3841,7 @@
 									"visible": false,
 									"font": "Arial;13;0",
 									"left": 437,
-									"top": 29,
+									"top": 37,
 									"height": 13,
 									"alpha": 0.5235987755982988,
 									"distance": 25,
@@ -3863,7 +3861,6 @@
 									"visible": false,
 									"font": "Arial;13;0",
 									"left": 16,
-									"top": -8,
 									"width": 10,
 									"height": 10
 								},
@@ -3879,7 +3876,6 @@
 									"visible": false,
 									"font": "Arial;13;0",
 									"left": 16,
-									"top": -8,
 									"width": 10,
 									"height": 10
 								}
@@ -3891,7 +3887,7 @@
 							"tail": {
 								"$ref": "AAAAAAGVvzhfGmqzwVk="
 							},
-							"points": "544:48;416:48",
+							"points": "544:56;416:56",
 							"showVisibility": true,
 							"nameLabel": {
 								"$ref": "AAAAAAGVvzyP7231dzo="
