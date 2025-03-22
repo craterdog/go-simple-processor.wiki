@@ -50,10 +50,11 @@ instructions.
 | `SET Fn`                    | `0101nnn000000000` | Set flag `F[1..7C]`.           |
 | `CLEAR Fn BRANCH BY offset` | `0100nnnooooooooo` | Clear flag and branch.         |
 | `SET Fn BRANCH BY offset`   | `0101nnnooooooooo` | Set flag and branch.           |
-| `ON Fn BRANCH BY offset`    | `011nnnnooooooooo` | If flag is set then branch.    |
+| `ON Fn BRANCH BY offset`    | `011snnnooooooooo` | If flag is set then branch.    |
 
-The possible range of the offset is `[-256..255]`.  An offset of zero leaves the
-program counter pointing to the next instruction in memory.
+The `s` bit determines whether or not the flag is a system flag.  The possible
+range of the offset is `[-256..255]`.  An offset of zero leaves the program
+counter pointing to the next instruction in memory.
 
 #### Arithmetic/Logic Instructions
 The arithmetic/logic unit (ALU) instructions are split into four types of operations.
@@ -142,13 +143,16 @@ generated response.
 
 | Mnemonic                    | Instruction        | Description
 |-----------------------------|--------------------|--------------------------------|
-| `Rz <- INPUT`               | `1100001------zzz` | Read `Rz` from input.          |
-| `Ry -> OUTPUT`              | `1101010---yyy---` | Write `Ry` to output.          |
-| `Rz <- constant`            | `1110001------zzz` | Load `Rz` with a constant\*.   |
-| `Rz <- @(Rx)`               | `1110101xxx---zzz` | Load `Rz` from memory address. |
-| `Ry -> @(Rx)`               | `1111110xxxyyy---` | Store `Ry` in memory address.  |
+| `Rz <- constant`            | `1100001------zzz` | Load `Rz` with a constant\*.   |
+| `Rz <- @(Rx)`               | `1100101xxx---zzz` | Load `Rz` from memory address. |
+| `Ry -> @(Rx)`               | `1101110xxxyyy---` | Store `Ry` in memory address.  |
+| `Rz <- INPUT`               | `1110001------zzz` | Read `Rz` from input.          |
+| `Ry -> OUTPUT`              | `1111010---yyy---` | Write `Ry` to output.          |
 | `RESET`                     | `1111111111111111` | Reset registers and memory.    |
 
-\* The `Rz <- constant` instruction pulls the value of the constant from the next
-location in memory and increments the program counter `PC` by one.  It is the
-only two word instruction in the instruction set.
+\* The `Rz <- constant` instruction pulls the value of the constant from the
+next location in memory and increments the program counter `PC` by one.  It is
+the only two word instruction in the instruction set.
+
+Both the `INPUT` and `OUTPUT` instructions use the `0xFFFF` memory mapped
+address.

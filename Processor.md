@@ -47,9 +47,8 @@ specific function on them resulting in an output `C` and some status flags
 representing information about the result.
 
 #### Registers
-The registers consist of a program counter `PC` which is incremented each time
-it is read, and seven additional registers that maintain the current state of
-the processor.
+The registers consist of a program counter `PC` which can be incremented, and
+seven additional registers that maintain the current state of the processor.
 
 #### Memory
 The main memory allows the value at a specific memory address to be read or
