@@ -27,7 +27,9 @@ each state transition.  A typical process flow is something like the following.
 Notice that regardless of whether or not an error occurs during the handling of
 the message a response is generated.  The error response is a complete dump of
 the processor state at the time of the error including the registers and all of
-the RAM for a total of 64K words.
+the RAM for a total of 64K words.  The resulting 64K word dump may be used to
+completely reproduce the state of the processor when the execution fault
+occurred.
 
 ### Architecture
 This simple processor architecture is made up of several major components that
@@ -37,7 +39,10 @@ both using 16 bit words for data and memory addressing.
 ![Architecture Model](https://raw.githubusercontent.com/wiki/craterdog/go-simple-processor/docs/images/Processor%20Architecture.jpg)
 
 The architecture diagram shows an example of the state of the processor while
-processing a request.
+processing a request.  Notice that due to the simplicity of this processor
+architecture the instructions in the Boot ROM are only eight words long.  This
+means that the contents of the eight registers at the time of an error can be
+recorded in the first eight words of the memory dump.
 
 #### Controller
 The controller fetches the next instruction to be executed, interprets it and
@@ -71,13 +76,6 @@ The last address in RAM `0xFFFF` is mapped to an external I/O buffer.  It is
 used to input the handler instructions, the request data, and output the
 generated result data.  This address can be read from or written to depending on
 the current state of the system status flags in the `ST` register.
-
-The process flow diagram above includes a check for an instruction fault.  When
-this occurs a memory dump of the entire processor state is generated.  Since the
-read-only bootstrap instructions are invariant they are replaced in the memory
-dump by the current values in the eight registers.  The resulting 64K word dump
-may be used to completely reproduce the state of the processor when the
-execution fault occurred.
 
 ### Instruction Set
 The instruction set for this processor is made up of four types of instructions.
