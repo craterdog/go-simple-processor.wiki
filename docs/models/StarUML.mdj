@@ -230,7 +230,7 @@
 									"top": 122,
 									"width": 110.18994140625,
 									"height": 26,
-									"text": "Loading the Request Handler",
+									"text": "Boot the Request Handler",
 									"wordWrap": true
 								}
 							],
@@ -393,7 +393,7 @@
 									"top": 122,
 									"width": 109,
 									"height": 26,
-									"text": "Input the Request into Memory",
+									"text": "Load the Request into Memory",
 									"wordWrap": true
 								}
 							],
@@ -1432,7 +1432,7 @@
 					"_parent": {
 						"$ref": "AAAAAAGUinK72o1Bjzc="
 					},
-					"name": "Loading the Request Handler",
+					"name": "Boot the Request Handler",
 					"ownedElements": [
 						{
 							"_type": "FCFlow",
@@ -1478,7 +1478,7 @@
 					"_parent": {
 						"$ref": "AAAAAAGUinK72o1Bjzc="
 					},
-					"name": "Input the Request into Memory",
+					"name": "Load the Request into Memory",
 					"ownedElements": [
 						{
 							"_type": "FCFlow",
@@ -1944,7 +1944,7 @@
 											"top": 39,
 											"width": 119,
 											"height": 26,
-											"text": "Loading the Handler [01]",
+											"text": "Booting the Handler [01]",
 											"wordWrap": true
 										},
 										{
@@ -2280,7 +2280,7 @@
 											"top": 167,
 											"width": 119,
 											"height": 26,
-											"text": "Generating the Response [11]",
+											"text": "Handling the Request [11]",
 											"wordWrap": true
 										},
 										{
@@ -2518,17 +2518,17 @@
 										"$ref": "AAAAAAGVmw9hS1RNIwc="
 									},
 									"font": "Arial;13;0",
-									"left": 722,
+									"left": 714,
 									"top": 108,
-									"width": 51.0380859375,
+									"width": 42,
 									"height": 13,
-									"alpha": 1.5993597841693599,
-									"distance": 35.014282800023196,
+									"alpha": 1.6142469760457838,
+									"distance": 23.021728866442675,
 									"hostEdge": {
 										"$ref": "AAAAAAGVmw9hS1ROxqo="
 									},
 									"edgePosition": 1,
-									"text": "handle"
+									"text": "load"
 								},
 								{
 									"_type": "EdgeLabelView",
@@ -2623,7 +2623,7 @@
 										"$ref": "AAAAAAGVmxCoklRi5uo="
 									},
 									"edgePosition": 1,
-									"text": "generate"
+									"text": "handle"
 								},
 								{
 									"_type": "EdgeLabelView",
@@ -2834,7 +2834,7 @@
 							"_parent": {
 								"$ref": "AAAAAAGVmvgI0FInnDo="
 							},
-							"name": "Loading the Handler [01]"
+							"name": "Booting the Handler [01]"
 						},
 						{
 							"_type": "UMLState",
@@ -2850,7 +2850,7 @@
 							"_parent": {
 								"$ref": "AAAAAAGVmvgI0FInnDo="
 							},
-							"name": "Generating the Response [11]"
+							"name": "Handling the Request [11]"
 						},
 						{
 							"_type": "UMLState",
@@ -2904,7 +2904,7 @@
 									"_parent": {
 										"$ref": "AAAAAAGVmw9hS1RNIwc="
 									},
-									"name": "handle"
+									"name": "load"
 								}
 							]
 						},
@@ -2927,7 +2927,7 @@
 									"_parent": {
 										"$ref": "AAAAAAGVmxCoklRhgI4="
 									},
-									"name": "generate"
+									"name": "handle"
 								}
 							]
 						},
