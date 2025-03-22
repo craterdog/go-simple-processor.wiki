@@ -24,6 +24,11 @@ each state transition.  A typical process flow is something like the following.
 
 ![Processor Flow](https://raw.githubusercontent.com/wiki/craterdog/go-simple-processor/docs/images/Processor%20Flow.jpg)
 
+Notice that regardless of whether or not an error occurs during the handling of
+the message a response is generated.  The error response is a complete dump of
+the processor state at the time of the error including the registers and all of
+the RAM for a total of 64K words.
+
 ### Architecture
 This simple processor architecture is made up of several major components that
 can be grouped as related to either central processing or memory management,
