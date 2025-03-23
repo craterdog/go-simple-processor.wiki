@@ -143,16 +143,16 @@ generated response.
 
 | Mnemonic                    | Instruction        | Description
 |-----------------------------|--------------------|--------------------------------|
-| `Rz <- constant`            | `1100001111---zzz` | Load `Rz` with a constant\*.   |
+| `Rz <- @(PC++)`             | `1100001111---zzz` | Load `Rz` with a constant\*.   |
 | `Rz <- @(Rx)`               | `1100101xxx---zzz` | Load `Rz` from memory address. |
 | `Ry -> @(Rx)`               | `1101110xxxyyy---` | Store `Ry` in memory address.  |
 | `Rz <- INPUT`               | `1110001------zzz` | Read `Rz` from input.          |
 | `Ry -> OUTPUT`              | `1111010---yyy---` | Write `Ry` to output.          |
 | `RESET`                     | `1111111111111111` | Reset registers and memory.    |
 
-\* The `Rz <- constant` instruction pulls the value of the constant from the
-next location in memory and increments the program counter `PC` by one.  It is
-the only two word instruction in the instruction set.
+\* The `Rz <- @(PC++)` instruction pulls the value of the constant from the next
+location in memory and increments the program counter `PC` by one.  It is the
+only two word instruction in the instruction set.
 
 Both the `INPUT` and `OUTPUT` instructions use the `0xFFFF` memory mapped
 address.
