@@ -47,8 +47,8 @@ instructions.
 | Mnemonic                    | Instruction        | Description
 |-----------------------------|--------------------|--------------------------------|
 | `CLEAR Fn`                  | `0100nnn000000000` | Clear flag `F[1..7C]`.         |
-| `SET Fn`                    | `0101nnn000000000` | Set flag `F[1..7C]`.           |
 | `CLEAR Fn BRANCH BY offset` | `0100nnnooooooooo` | Clear flag and branch.         |
+| `SET Fn`                    | `0101nnn000000000` | Set flag `F[1..7C]`.           |
 | `SET Fn BRANCH BY offset`   | `0101nnnooooooooo` | Set flag and branch.           |
 | `ON Fn BRANCH BY offset`    | `011snnnooooooooo` | If flag is set then branch.    |
 
@@ -143,7 +143,7 @@ generated response.
 
 | Mnemonic                    | Instruction        | Description
 |-----------------------------|--------------------|--------------------------------|
-| `Rz <- constant`            | `1100001------zzz` | Load `Rz` with a constant\*.   |
+| `Rz <- constant`            | `1100001111---zzz` | Load `Rz` with a constant\*.   |
 | `Rz <- @(Rx)`               | `1100101xxx---zzz` | Load `Rz` from memory address. |
 | `Ry -> @(Rx)`               | `1101110xxxyyy---` | Store `Ry` in memory address.  |
 | `Rz <- INPUT`               | `1110001------zzz` | Read `Rz` from input.          |
