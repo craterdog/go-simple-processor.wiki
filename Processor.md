@@ -19,12 +19,13 @@ The processor is self contained so the interface to the processor is very simple
 and consists of only two interactions.
 
 #### Control
-The reset signal tells the processor to reset its state so that it is ready to
-handle a new request.  This means that the registers and memory (RAM) are set
-to zero and the I/O buffer is cleared.  In general, this signal is only sent
-when a processor is locked in an infinite loop.  Otherwise, each processor will
-reset itself once it has completed the handling of a request and returned the
-response.
+An `abort` signal tells the processor to dump the state of its processors and
+memory as its response and reset its state so that it is ready to handle a new
+request.  This means that the registers and memory (RAM) are set to zero and the
+I/O buffer is cleared.  In general, the `abort` signal is only sent when a
+processor is locked in an infinite loop.  Otherwise, each processor will reset
+itself automatically each time it has completed the handling of a request and
+returned a response.
 
 #### Data
 There is an I/O bus that connects the processor to a data buffer associated with
