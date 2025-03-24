@@ -19,8 +19,8 @@ The registers component responds to the following control signals:
  * The three bit `select` signal determines which register is being updated.
 
 #### Data
-The registers component imports a 16 bit `data in` value and exports the values
-in all eight 16 bit `data out` registers.
+The registers component imports a 16 bit `Z` value and exports the values in all
+eight 16 bit `values out` registers.
 
 #### Flags
 One of the exported registers above is the status register `ST` which includes
