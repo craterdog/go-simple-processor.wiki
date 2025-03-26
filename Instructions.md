@@ -7,7 +7,7 @@ that determine part of the semantics of the specific instruction.
 ![Instruction Format](https://raw.githubusercontent.com/wiki/craterdog/go-simple-processor/docs/images/Instruction%20Format.jpg)
 
 ### Instruction Set
-The instruction set for this processor consists of the 45 types of instructions
+The instruction set for this processor consists of the 46 types of instructions
 listed below.  It is a very compact instruction set that is easy to decode by
 the controller.
 
@@ -143,6 +143,7 @@ generated response.
 
 | Mnemonic                    | Instruction        | Description
 |-----------------------------|--------------------|--------------------------------|
+| `IR <- @(PC++)`             | `1100000111---110` | Load `IR` with an instruction. |
 | `Rz <- @(PC++)`             | `1100001111---zzz` | Load `Rz` with a constant\*.   |
 | `Rz <- @(Rx)`               | `1100101xxx---zzz` | Load `Rz` from memory address. |
 | `Ry -> @(Rx)`               | `1101110xxxyyy---` | Write `Ry` to memory address.  |
