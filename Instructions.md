@@ -145,8 +145,8 @@ generated response.
 |-----------------------------|--------------------|--------------------------------|
 | `Rz <- @(PC++)`             | `1100001111---zzz` | Load `Rz` with a constant\*.   |
 | `Rz <- @(Rx)`               | `1100101xxx---zzz` | Load `Rz` from memory address. |
-| `Ry -> @(Rx)`               | `1101110xxxyyy---` | Store `Ry` in memory address.  |
-| `Rz <- INPUT`               | `1110001------zzz` | Read `Rz` from input.          |
+| `Ry -> @(Rx)`               | `1101110xxxyyy---` | Write `Ry` to memory address.  |
+| `Rz <- INPUT`               | `1110001------zzz` | Load `Rz` with input.          |
 | `Ry -> OUTPUT`              | `1111010---yyy---` | Write `Ry` to output.          |
 | `RESET`                     | `1111111111111111` | Reset registers and memory.    |
 

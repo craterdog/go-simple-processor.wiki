@@ -14,7 +14,7 @@ values and status flags.
 The registers component responds to the following control signals:
  * The `reset` signal sets the value in each register to zero.
  * The `PC++` signal increments the program counter `PC` by one.
- * The `store` signal tells a register to update its value with the `value in`
+ * The `load` signal tells a register to update its value with the `value in`
    data value.
  * The three bit `select` signal determines which register is being updated.
 
@@ -62,6 +62,6 @@ set implicitly by the processor during handler execution.
 
 #### General Purpose Registers
 The general purpose registers `R1` - `R4` are used by the system and handler
-program to store constants and local variables that were calculated or retrieved
+program to load constants and local variables that were calculated or retrieved
 from memory (or the input buffer).
 
