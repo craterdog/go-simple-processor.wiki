@@ -46,11 +46,17 @@ The status register `ST` contains the eight user flags and eight system flags.
 
 ![Flags Design](https://raw.githubusercontent.com/wiki/craterdog/go-simple-processor/docs/images/Flags%20Design.jpg)
 
+The flags are used by the `BRANCH` instructions to determine whether or not to
+adjust the program counter `PC` by a specified offest.
+
 *User Flags*
+The user flags can be set or cleared explicitly by specific instruction types:
  * `FC` the resulting arithmetic/shift carry bit which is also settable
  * `Fn` the general purpose user flags `F1` - `F7` which are settable
 
 *System Flags*
+The system flags are set and cleared implicitly during the execution of most
+processor instructions:
  * `FV` an arithmetic overflow has occurred
  * `FN` the result is negative
  * `FZ` the result is zero
@@ -59,7 +65,4 @@ The status register `ST` contains the eight user flags and eight system flags.
  * `FA` a memory address violation has occurred
  * `FB` an I/O buffer error has occurred
  * `FP` an abort request has occurred
-
-Only the `FC` and `F1` - `F7` user flags are explicitly settable.  The system
-flags are set implicitly by the processor during handler execution.
 
