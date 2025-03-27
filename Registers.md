@@ -50,11 +50,13 @@ The flags are used by the `BRANCH` instructions to determine whether or not to
 adjust the program counter `PC` by a specified offest.
 
 *User Flags*
+
 The user flags can be set or cleared explicitly by specific instruction types:
  * `FC` the resulting arithmetic/shift carry bit which is also settable
  * `Fn` the general purpose user flags `F1` - `F7` which are settable
 
 *System Flags*
+
 The system flags are set and cleared implicitly during the execution of most
 processor instructions:
  * `FV` an arithmetic overflow has occurred
