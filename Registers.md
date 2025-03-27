@@ -46,11 +46,11 @@ The status register `ST` contains the eight user flags and eight system flags.
 
 ![Flags Design](https://raw.githubusercontent.com/wiki/craterdog/go-simple-processor/docs/images/Flags%20Design.jpg)
 
-**User Flags**
+*User Flags*
  * `FC` the resulting arithmetic/shift carry bit which is also settable
  * `Fn` the general purpose user flags `F1` - `F7` which are settable
 
-**System Flags**
+*System Flags*
  * `FV` an arithmetic overflow has occurred
  * `FN` the result is negative
  * `FZ` the result is zero

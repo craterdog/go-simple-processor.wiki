@@ -58,7 +58,7 @@ counter pointing to the next instruction in memory.
 #### Arithmetic/Logic Instructions
 The arithmetic/logic unit (ALU) instructions are split into four types of operations.
 
-**Unary Operations**
+*Unary Operations*
 
 Each unary operation tells the ALU which unary function to perform—optionally
 involving the carry flag `FC`.  The result of the function is stored in a
@@ -75,7 +75,7 @@ register.
 | `Rz := Rx <- FC`            | `1000110xxx---zzz` | `Rx` shifted left with carry.  |
 | `Rz := FC -> Rx`            | `1000111xxx---zzz` | `Rx` shifted right with carry. |
 
-**Binary Operations**
+*Binary Operations*
 
 Each binary operation tells the ALU which binary function to perform—again
 optionally involving the carry flag `FC`.  The result of the function is
@@ -92,7 +92,7 @@ stored in a register.
 | `Rz := Rx + Ry + FC`        | `1001110xxxyyyzzz` | Put `Rx` plus `Ry` in `Rz`.    |
 | `Rz := Rx - Ry - FC`        | `1001111xxxyyyzzz` | Put `Rx` minus `Ry` in `Rz`.   |
 
-**Boolean Operations**
+*Boolean Operations*
 
 Each boolean operation tells the ALU which boolean function to perform.
 The result of the function is a boolean value (`TRUE` or `FALSE`) and is
@@ -109,7 +109,7 @@ stored in a register.
 | `Rz := Rx >= Ry`            | `1010110xxxyyyzzz` | `Rx` is not less than `Ry`.    |
 | `Rz := TRUE`                | `1010111------zzz` | Put `0xFFFF` in `Rz`.          |
 
-**Bitwise Logic Operations**
+*Bitwise Logic Operations*
 
 Each bitwise logic operation tells the ALU which function to perform on the
 data values stored in two registers.  The result of the function is stored in
