@@ -50,10 +50,11 @@ delegates specific tasks to the other parts of the processor as needed.
 
 #### Registers
 The current state of the processor is captured in eight registers:
- * `R1` - `R4` are general purpose registers for storing the addresses and
+ * `ST` is the status register that holds user and system flags.
+ * `R1` - `R5` are general purpose registers for storing the addresses and
    values used during the handling of a request.
- * `PC` - `ST` are system registers and are not generally accessible by the
-   handler instructions.
+ * `IR` is the register that contains the current instruction being executed.
+ * `PC` is the program counter that points to the next instruction in memory.
 
 #### ALU
 The controller delegates most mathematical operations to the arithmetic/logic
