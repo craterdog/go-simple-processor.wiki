@@ -12,10 +12,9 @@ listed below.  It is a very compact instruction set that is easy to decode by
 the controller.
 
 Many of the instruction types specify registers (i.e. `Rx`, `Ry` and `Rz`) to be
-used during the execution of the instruction.  Except during the boot process
-(when the `FH` status flag is true) the `Rz` register cannot be any of the
-system registers to ensure the integrity of the processor.  The `Rx` and `Ry`
-registers may be any of the eight registers.
+used during the execution of the instruction.  For a handler instruction the
+`Rz` register cannot be any of the system registers to ensure the integrity of
+the processor.  The `Rx` and `Ry` registers may be any of the eight registers.
 
 Similarly, only the user status flags may be explicitly set or cleared—again to
 ensure the integrity of the processor.

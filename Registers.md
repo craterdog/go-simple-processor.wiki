@@ -43,17 +43,23 @@ from memory (or the input buffer).
 
 #### Status Register
 The status register `ST` contains the eight user flags and eight system flags.
- * `Fn` {`ST[n]` the general purpose user flags `F1` - `F7` which are settable}
- * `FC` {`ST[8]` the resulting arithmetic/shift carry bit which is also settable}
- * `FV` {`ST[9]` an arithmetic overflow has occurred}
- * `FN` {`ST[10]` the result is negative}
- * `FZ` {`ST[11]` the result is zero}
- * `FH` {`ST[12]` the handler is being loaded into memory}
- * `FR` {`ST[13]` the request is being loaded into memory}
- * `FA` {`ST[14]` a memory address violation has occurred}
- * `FB` {`ST[15]` an I/O buffer error has occurred}
- * `FP` {`ST[16]` an abort request has occurred}
 
-Only the `F1` - `FC` user flags are explicitly settable.  The system flags are
-set implicitly by the processor during handler execution.
+![Flags Design](https://raw.githubusercontent.com/wiki/craterdog/go-simple-processor/docs/images/Flags%20Design.jpg)
+
+**User Flags**
+ * `FC` the resulting arithmetic/shift carry bit which is also settable
+ * `Fn` the general purpose user flags `F1` - `F7` which are settable
+
+**System Flags**
+ * `FV` an arithmetic overflow has occurred
+ * `FN` the result is negative
+ * `FZ` the result is zero
+ * `FH` the handler is being loaded into memory
+ * `FR` the request is being loaded into memory
+ * `FA` a memory address violation has occurred
+ * `FB` an I/O buffer error has occurred
+ * `FP` an abort request has occurred
+
+Only the `FC` and `F1` - `F7` user flags are explicitly settable.  The system
+flags are set implicitly by the processor during handler execution.
 
