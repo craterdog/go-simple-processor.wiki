@@ -51,7 +51,7 @@ delegates specific tasks to the other parts of the processor as needed.
 
 #### Registers
 The current state of the processor is captured in eight registers:
- * `ST` is the status register that holds user and system flags.
+ * `ST` is the status register that holds system and user flags.
  * `R1` - `R5` are general purpose registers for storing the addresses and
    values used during the handling of a request.
  * `IR` is the register that contains the current instruction being executed.
