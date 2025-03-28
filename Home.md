@@ -19,8 +19,9 @@ only four states as the following state machine shows.
 
 ![Processor State Machine](https://raw.githubusercontent.com/wiki/craterdog/go-simple-processor/docs/images/Processor%20State%20Machine.jpg)
 
-Each state can be represented using a two bit counter that gets incremented with
-each state transition.  A typical process flow is something like the following.
+Each state can be represented using two bits that represent when reading and
+writing are occuring with the I/O buffer.  A typical process flow is something
+like the following.
 
 ![Processor Flow](https://raw.githubusercontent.com/wiki/craterdog/go-simple-processor/docs/images/Processor%20Flow.jpg)
 
