@@ -62,9 +62,9 @@ processor instructions:
  * `FV` an arithmetic overflow has occurred
  * `FN` the result is negative
  * `FZ` the result is zero
- * `FH` the handler is being loaded into memory
- * `FR` the request is being loaded into memory
- * `FA` a memory address violation has occurred
+ * `FR` the handler is being loaded into memory
+ * `FW` the request is being loaded into memory
+ * `FM` a memory address violation has occurred
  * `FB` an I/O buffer error has occurred
- * `FP` an abort request has occurred
+ * `FA` an abort request has occurred
 
