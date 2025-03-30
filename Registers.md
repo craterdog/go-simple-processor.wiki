@@ -18,10 +18,26 @@ The registers component responds to the following control signals:
    `value in` data value.  It also loads in the new values of the status flags.
  * The three bit `Rz` signal determines which register is the `Z` register
    being updated.
+ * The `set flag` signal sets the flag associated with `Fn` to `1`.
+ * The `clear flag` signal sets the flag associated with `Fn` to `0`.
+ * The three bit `Fn` signal determines which flag is being set.
 
 #### Data
 The registers component imports a 16 bit `Z` value and exports the values in all
 eight 16 bit `values out` registers.
+
+#### Flags
+The registers component understands the following flags:
+ * The `carry in` flag contains the current value of the `FC` flag and is passed
+   to the ALU.
+ * The `carry out` flag contains the resulting value of the `FC` flag after the
+   ALU function has been performed.
+ * The `overflow` flag is set if the ALU function resulted in an arithmetic
+   overflow.
+ * The `buffer error` flag is set when there is a problem with the external I/O
+   buffer.
+ * The two `buffer state` flags specify the current state of the I/O buffer
+   (i.e. `processing`, `reading`, `writing` or `dumping`).
 
 ### Subcomponents
 The registers component is made up of eight 16 bit registers.  The registers are
