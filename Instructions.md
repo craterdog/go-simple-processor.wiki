@@ -25,7 +25,7 @@ program counter `PC`.  An offset of zero is considered a `SKIP` instruction
 which simply leaves the program counter pointing to the next instruction in
 memory.
 
-| Mnemonic                    | Instruction        | Description
+| Mnemonic                    | Instruction        | Description                    |
 |-----------------------------|--------------------|--------------------------------|
 | `SKIP`                      | `0000000000000000` | Do nothing (i.e. a `NOP`).     |
 | `JUMP BY offset`            | `00oooooooooooooo` | Always jump by the offset.     |
@@ -43,7 +43,7 @@ offset specified that is unconditionally added to the program counter.  The
 *system* status flags can only be modified indirectly as the result other
 instructions.
 
-| Mnemonic                    | Instruction        | Description
+| Mnemonic                    | Instruction        | Description                    |
 |-----------------------------|--------------------|--------------------------------|
 | `CLEAR Fn`                  | `0100nnn000000000` | Clear flag `F[1..7C]`.         |
 | `CLEAR Fn BRANCH BY offset` | `0100nnnooooooooo` | Clear flag and branch.         |
@@ -64,7 +64,7 @@ Each unary operation tells the ALU which unary function to perform—optionally
 involving the carry flag `FC`.  The result of the function is stored in a
 register.
 
-| Mnemonic                    | Instruction        | Description
+| Mnemonic                    | Instruction        | Description                    |
 |-----------------------------|--------------------|--------------------------------|
 | `Rz := RANDOM`              | `1000000------zzz` | Put a random number in `Rz`.   |
 | `Rz := 1`                   | `1000001------zzz` | Put `0x0001` in `Rz`.          |
@@ -81,7 +81,7 @@ Each binary operation tells the ALU which binary function to perform—again
 optionally involving the carry flag `FC`.  The result of the function is
 stored in a register.
 
-| Mnemonic                    | Instruction        | Description
+| Mnemonic                    | Instruction        | Description                    |
 |-----------------------------|--------------------|--------------------------------|
 | `Rz := Rx + 1`              | `1001000xxx---zzz` | Put `Rx` plus `1` in `Rz`.     |
 | `Rz := Rx - 1`              | `1001001xxx---zzz` | Put `Rx` minus `1` in `Rz`.    |
@@ -98,7 +98,7 @@ Each boolean operation tells the ALU which boolean function to perform.
 The result of the function is a boolean value (`TRUE` or `FALSE`) and is
 stored in a register.
 
-| Mnemonic                    | Instruction        | Description
+| Mnemonic                    | Instruction        | Description                    |
 |-----------------------------|--------------------|--------------------------------|
 | `Rz := FALSE`               | `1010000------zzz` | Put `0x0000` in `Rz`.          |
 | `Rz := Rx << Ry`            | `1010001xxxyyyzzz` | `Rx` is less than `Ry`.        |
@@ -115,7 +115,7 @@ Each bitwise logic operation tells the ALU which function to perform on the
 data values stored in two registers.  The result of the function is stored in
 a third register.
 
-| Mnemonic                    | Instruction        | Description
+| Mnemonic                    | Instruction        | Description                    |
 |-----------------------------|--------------------|--------------------------------|
 | `Rz := Rx AND Ry`           | `1011000xxxyyyzzz` | Perform a bit-wise AND.        |
 | `Rz := NOT (Rx AND Ry)`     | `1011001xxxyyyzzz` | Perform a bit-wise NAND.       |
@@ -140,7 +140,7 @@ The memory instructions are used to read data from, and write data to, specific
 memory locations.  They are also used to read in a web request and write out the
 generated response.
 
-| Mnemonic                    | Instruction        | Description
+| Mnemonic                    | Instruction        | Description                    |
 |-----------------------------|--------------------|--------------------------------|
 | `IR <- @(PC++)`             | `1100000111---110` | Load `IR` with an instruction. |
 | `Rz <- @(PC++)`             | `1100001111---zzz` | Load `Rz` with a constant\*.   |

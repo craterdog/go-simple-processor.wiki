@@ -26,12 +26,14 @@ The memory component imports a 16 bit `value in` data value and exports a 16 bit
 `value out` data value.
 
 #### Flags
-The memory component sets the following status flags based on the state of the
-I/O buffer:
- * The `handler` flag is set while the handler instructions are being loaded
-   into memory.
- * The `request` flag is set while the request data is being loaded into memory.
- * The `error` flag is set when an I/O buffer error has occurred.
+The I/O buffer uses two flags to represent it four possible states:
+
+| I/O Buffer State | W | R |
+|------------------|---|---|
+| Processing Data  | 0 | 0 |
+| Reading Input    | 0 | 1 |
+| Writing Output   | 1 | 0 |
+| Dumping State    | 1 | 1 |
 
 ### Subcomponents
 The memory component is made up of three types of memory.
@@ -50,18 +52,16 @@ written to by the system boot instructions and request handler instructions.
 The last memory location (`0xFFFF`) is connected to an external input/output
 (I/O) buffer that is used to transmit the handler instructions and data to the
 processor and return the generated response.  The I/O buffers are connected to
-the messaging service for a cloud provider to handle inbound service requests.
+the messaging service for a cloud provider to handle inbound web service
+requests.
 
 The processor reads or writes one word (2 bytes of data) at a time depending on
 the state of the processor and I/O buffer as follows:
- * When the `handler` flag is set the handler instructions can be read from
-   `0xFFFF` using the `read` signal.
- * When the `request` flag is set the request data can be read from `0xFFFF`
-   using the `read` signal.
- * When neither flag is set the response data can be written to `0xFFFF` using
-   the `write` signal.
- * When the `reset` signal is received the I/O buffer flushes the output data
-   and is ready to handle a new request.
+ * When the buffer state is `01` data can be read from the `0xFFFF` memory
+   address using the `read` signal.
+ * When the buffer state is `10` data can be written to the `0xFFFF`memory
+   address using the `write` signal.
 
-If any errors are encountered while using the I/O buffer the `error` flag is
-set and the processor generates a 64K register/memory dump as the response data.
+If any errors are encountered while using the I/O buffer the buffor error flag
+is set triggering a processor state dump as the response data written to the
+I/O buffer.
