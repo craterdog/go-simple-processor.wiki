@@ -64,7 +64,7 @@ processor instructions:
  * `FZ` the result is zero
  * `FR` the I/O buffer has input available to be read
  * `FW` the I/O buffer is ready to receive output
+ * `FA` an abort signal was received
  * `FM` a memory access violation has occurred
  * `FB` an I/O buffer error has occurred
- * `FA` an abort signal was received
 
