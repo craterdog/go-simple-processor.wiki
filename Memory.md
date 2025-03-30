@@ -28,7 +28,7 @@ The memory component imports a 16 bit `value in` data value and exports a 16 bit
 #### Flags
 The I/O buffer uses two flags to represent it four possible states:
 
-| I/O Buffer State | W | R |
+| Buffer State     | W | R |
 |------------------|---|---|
 | Processing Data  | 0 | 0 |
 | Reading Input    | 0 | 1 |
