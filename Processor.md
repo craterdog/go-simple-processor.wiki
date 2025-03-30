@@ -15,11 +15,15 @@ while notDone {
 ```
 
 ### Interface
-The processor is self contained so the interface to the processor is very simple
-and consists of only two interactions.
+The processor is self-contained so the interface to the processor is very simple
+and consists of only two interactions:
+ * an external I/O buffer that interfaces between the memory component and
+   requests received by a web service.
+ * an `abort` signal that is used to terminate a request handler that has been
+   running too long.
 
 #### Control
-An `abort` signal tells the processor to dump the state of its processors and
+The `abort` signal tells the processor to dump the state of its processors and
 memory as its response and reset its state so that it is ready to handle a new
 request.  This means that the registers and memory (RAM) are set to zero and the
 I/O buffer is cleared.  In general, the `abort` signal is only sent when a
@@ -43,13 +47,14 @@ The controller decodes each instruction and delegates different parts of the
 instruction to the other subcomponents.
 
 #### ALU
-The arithmetic/logic unit (ALU) takes two inputs `A` and `B` and executes a
-specific function on them resulting in an output `C` and some status flags
-representing information about the result.
+The arithmetic/logic unit (ALU) takes two inputs value `A` and `B` plus a
+`carry in` flag and executes a specific function on them resulting in an output
+value `C` plus the resulting `carry out` and `overflow` flags.
 
 #### Registers
 The registers consist of a program counter `PC` which can be incremented, and
-seven additional registers that maintain the current state of the processor.
+seven additional registers that maintain the current state of the processor
+including the status flags.
 
 #### Memory
 The main memory allows the value at a specific memory address to be read or
