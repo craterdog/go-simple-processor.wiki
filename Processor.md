@@ -38,9 +38,7 @@ register at address `0xFFFF` in RAM.  The memory mapped I/O architecture makes
 the processor design independent of any protocols used by the I/O bus.
 
 ### Subcomponents
-The processor design consists of four subcomponents with simple interfaces
-connecting them.  All dependencies involve the controller which coordinates all
-interactions between the subcomponents.
+The processor consists of four subcomponents and the interfaces connecting them.
 
 #### Controller
 The controller decodes each instruction and delegates different parts of the
@@ -58,7 +56,7 @@ including the status flags.
 
 #### Memory
 The main memory allows the value at a specific memory address to be read or
-updated.  There are 64K words maintained by the main memory.  Only the random
-access memory (RAM) values in the address range `0x0008` to `0xFFFF` may be
-written to.  Addresses in the range `0x0000` to `0x0007` contain the boot
+written to.  There are 64K words maintained by the main memory.  Only the
+random access memory (RAM) values in the address range `0x0008` to `0xFFFF` may
+be updated.  Addresses in the range `0x0000` to `0x0007` contain the boot
 instructions in read-only memory (ROM).
