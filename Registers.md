@@ -12,19 +12,21 @@ values and status flags.
 
 #### Control
 The registers component responds to the following control signals:
+ * The `abort` signal tells the processor to stop handling the current message
+   and generate a register/memory dump as the output.
  * The `reset` signal sets the value in each register to zero.
  * The `PC++` signal increments the program counter `PC` by one.
+ * The `set flag` signal sets the flag associated with `Fn` to `1`.
+ * The `clear flag` signal sets the flag associated with `Fn` to `0`.
+ * The three bit `Fn` signal determines which flag is being set.
  * The `load` signal tells the `Z` register to update its value with the
    `value in` data value.  It also loads in the new values of the status flags.
  * The three bit `Rz` signal determines which register is the `Z` register
    being updated.
- * The `set flag` signal sets the flag associated with `Fn` to `1`.
- * The `clear flag` signal sets the flag associated with `Fn` to `0`.
- * The three bit `Fn` signal determines which flag is being set.
 
 #### Data
-The registers component imports a 16 bit `Z` value and exports the values in all
-eight 16 bit `values out` registers.
+The registers component imports a 16 bit `Z` value to be loaded into a register
+and exports the current values in all eight 16 bit `registers`.
 
 #### Flags
 The registers component understands the following flags:
@@ -41,29 +43,23 @@ The registers component understands the following flags:
 
 ### Subcomponents
 The registers component is made up of eight 16 bit registers.  The registers are
-divided into two groups, a set of four system registers that maintain the state
-of the processor, and a set of four general purpose registers that are used by
+divided into two groups, a set of three system registers that maintain the state
+of the processor, and a set of five general purpose registers that are used by
 the request handler during processing.
 
-#### Program Counter
-The program counter `PC` contains the address of the next instruction to be
-executed by the processor.
-
-#### Instruction Register
-The instruction register `IR` contains the current instruction being executed.
-
-#### General Purpose Registers
-The general purpose registers `R1` - `R5` are used by the system and handler
-program to load constants and local variables that were calculated or retrieved
-from memory (or the input buffer).
+#### Status Flag Codec
+The status flag codec is responsible for merging updated status flag values with
+the current status flag values from the status register `ST` and passing the
+updated values back to the status register.
 
 #### Status Register
-The status register `ST` contains the eight user flags and eight system flags.
+The status register `ST` contains the current state of the eight user flags and
+eight system flags.
 
 ![Flags Design](https://raw.githubusercontent.com/wiki/craterdog/go-simple-processor/docs/images/Flags%20Design.jpg)
 
 The flags are used by the `BRANCH` instructions to determine whether or not to
-adjust the program counter `PC` by a specified offest.
+adjust the program counter `PC` by a specified offset.
 
 *User Flags*
 
@@ -84,3 +80,14 @@ processor instructions:
  * `FM` a memory access violation has occurred
  * `FB` an I/O buffer error has occurred
 
+#### General Purpose Registers
+The general purpose registers `R1` - `R5` are used by the system and handler
+program to load constants and local variables that were calculated or retrieved
+from memory (or the input buffer).
+
+#### Instruction Register
+The instruction register `IR` contains the current instruction being executed.
+
+#### Program Counter
+The program counter `PC` contains the address of the next instruction to be
+executed by the processor.
