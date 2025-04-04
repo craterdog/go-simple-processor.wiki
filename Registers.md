@@ -19,6 +19,7 @@ The registers component responds to the following control signals:
  * The `set flag` signal sets the flag associated with `Fn` to `1`.
  * The `clear flag` signal sets the flag associated with `Fn` to `0`.
  * The three bit `Fn` signal determines which flag is being set.
+ * The `ALU` signal determines whether or not the current instruction use the ALU.
  * The `load` signal tells the `Z` register to update its value with the
    `value in` data value.  It also loads in the new values of the status flags.
  * The three bit `Rz` signal determines which register is the `Z` register
