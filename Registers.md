@@ -52,6 +52,8 @@ The status flag codec is responsible for merging updated status flag values with
 the current status flag values from the status register `ST` and passing the
 updated values back to the status register.
 
+![Encoder Design](https://raw.githubusercontent.com/wiki/craterdog/go-simple-processor/docs/images/Encoder%20Design.jpg)
+
 #### Status Register
 The status register `ST` contains the current state of the eight user flags and
 eight system flags.
