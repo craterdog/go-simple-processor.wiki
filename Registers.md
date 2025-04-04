@@ -37,6 +37,9 @@ The registers component understands the following flags:
    ALU function has been performed.
  * The `overflow` flag is set if the ALU function resulted in an arithmetic
    overflow.
+ * The `abort` flag is set by the external environment when a message handler
+   has been running too long.  It causes a dump of the processor state to be
+   generated.
  * The `buffer error` flag is set when there is a problem with the external I/O
    buffer.
  * The two `buffer state` flags specify the current state of the I/O buffer
