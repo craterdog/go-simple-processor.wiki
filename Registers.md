@@ -48,8 +48,8 @@ divided into two groups, a set of three system registers that maintain the state
 of the processor, and a set of five general purpose registers that are used by
 the request handler during processing.
 
-#### Status Flag Codec
-The status flag codec is responsible for merging updated status flag values with
+#### Flag Encoder
+The status flag encoder is responsible for merging updated status flag values with
 the current status flag values from the status register `ST` and passing the
 updated values back to the status register.
 
