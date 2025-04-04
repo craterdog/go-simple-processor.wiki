@@ -48,13 +48,6 @@ divided into two groups, a set of three system registers that maintain the state
 of the processor, and a set of five general purpose registers that are used by
 the request handler during processing.
 
-#### Flag Encoder
-The status flag encoder is responsible for merging updated status flag values with
-the current status flag values from the status register `ST` and passing the
-updated values back to the status register.
-
-![Encoder Design](https://raw.githubusercontent.com/wiki/craterdog/go-simple-processor/docs/images/Encoder%20Design.jpg)
-
 #### Status Register
 The status register `ST` contains the current state of the eight user flags and
 eight system flags.
@@ -94,3 +87,10 @@ The instruction register `IR` contains the current instruction being executed.
 #### Program Counter
 The program counter `PC` contains the address of the next instruction to be
 executed by the processor.
+
+#### Flag Encoder
+The status flag encoder is responsible for merging updated status flag values with
+the current status flag values from the status register `ST` and passing the
+updated values back to the status register.
+
+![Encoder Design](https://raw.githubusercontent.com/wiki/craterdog/go-simple-processor/docs/images/Encoder%20Design.jpg)
