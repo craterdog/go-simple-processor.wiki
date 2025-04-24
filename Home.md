@@ -95,9 +95,9 @@ Conditional branch instructions use the value of a status flag to determine
 whether or not to add a positive or negative offset to the current value in the
 program counter `PC`.
 
-Alternatively, the *user* status flags may be set or cleared and an optional
+Alternatively, the _user_ status flags may be set or cleared and an optional
 offset specified that is unconditionally added to the program counter.  The
-*system* status flags can only be modified indirectly as the result other
+_system_ status flags can only be modified indirectly as the result other
 instructions.
 
 #### Arithmetic/Logic Instructions

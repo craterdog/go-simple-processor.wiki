@@ -38,9 +38,9 @@ Conditional branch instructions use the value of a status flag to determine
 whether or not to add a positive or negative offset to the current value in the
 program counter `PC`.
 
-Alternatively, the *user* status flags may be set or cleared and an optional
+Alternatively, the _user_ status flags may be set or cleared and an optional
 offset specified that is unconditionally added to the program counter.  The
-*system* status flags can only be modified indirectly as the result other
+_system_ status flags can only be modified indirectly as the result other
 instructions.
 
 | Mnemonic                    | Instruction        | Description                    |
@@ -128,8 +128,8 @@ a third register.
 
 \* The `SAN` function is the—often missing—fourth logic function (formally named
 *material nonimplication*) and the `IOR` function is the same as the typical `OR`
-function but named as such to make it clear that it is an *inclusive or* rather
-than an *exclusive or* which is named `XOR`.
+function but named as such to make it clear that it is an _inclusive or_ rather
+than an _exclusive or_ which is named `XOR`.
 
 For a full definition of each bit-wise logic function refer to the iconography
 reference shown
